@@ -2,10 +2,10 @@ import { chmod, mkdtemp, realpath, rename, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
 import { Clipse } from "clipse";
-import { extract } from "tar";
 import packagejson from "../../../package.json";
 import { latestVersion } from "../../utils/checkLastVersion";
 import { CliError } from "../../utils/cliError";
+import { untar } from "../../utils/untar";
 
 const { log } = console;
 
@@ -29,8 +29,7 @@ const replaceBinary = async (exe: string, tag: string, asset: string) => {
   // written next to the binary so the rename is atomic, even while it runs
   const next = `${exe}.new`;
   try {
-    await Bun.write(`${tmp}/slidesk.tgz`, res);
-    await extract({ file: `${tmp}/slidesk.tgz`, C: tmp });
+    await untar(await res.blob(), tmp);
     await Bun.write(next, Bun.file(`${tmp}/slidesk_${asset}`));
     await chmod(next, 0o755);
     await rename(next, exe);

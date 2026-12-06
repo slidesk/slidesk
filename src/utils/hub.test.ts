@@ -1,7 +1,6 @@
 import { afterEach, describe, expect, it, spyOn } from "bun:test";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { list } from "tar";
 import { hubFetch, withTarball, withTempDir } from "./hub";
 
 let fetchSpy: ReturnType<typeof spyOn> | undefined;
@@ -78,13 +77,10 @@ describe("withTarball", () => {
       writeFileSync(join(dir, "my-theme/theme.json"), "{}");
       const entries: string[] = [];
       await withTarball(dir, ["my-theme"], async (tarball) => {
-        await list({
-          file: tarball.name ?? "",
-          onReadEntry: (e) => entries.push(e.path),
-        });
+        const archive = new Bun.Archive(await tarball.bytes());
+        entries.push(...(await archive.files()).keys());
       });
       expect(entries.sort()).toEqual([
-        "my-theme/",
         "my-theme/.gitignore",
         "my-theme/theme.json",
       ]);

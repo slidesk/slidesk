@@ -3,11 +3,11 @@ import { mkdir, rename, rm } from "node:fs/promises";
 import { basename } from "node:path";
 import { multiselect } from "@clack/prompts";
 import { Clipse } from "clipse";
-import { extract } from "tar";
 import { CliError } from "./cliError";
 import getLinkToken from "./getLinkToken";
 import { hubFetch, withTarball } from "./hub";
 import slugify from "./slugify";
+import { untar } from "./untar";
 
 const { log } = console;
 
@@ -157,14 +157,13 @@ export const addonInstall = async (
   await rm(tmp, { recursive: true, force: true });
   await mkdir(`${tmp}/addon`, { recursive: true });
   try {
-    await Bun.write(`${tmp}/link.tgz`, await response.blob());
     // plugins, themes and templates are packed inside a directory named after
     // them, a component's .mjs anywhere
-    await extract({
-      file: `${tmp}/link.tgz`,
-      C: `${tmp}/addon`,
-      strip: kind === "component" ? 0 : 1,
-    });
+    await untar(
+      await response.blob(),
+      `${tmp}/addon`,
+      kind === "component" ? 0 : 1,
+    );
     if (kind === "plugin") {
       const manifest = Bun.file(`${tmp}/addon/plugin.json`);
       await Bun.write(
