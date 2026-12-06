@@ -2,6 +2,12 @@
 
 All notable changes to SliDesk. Each release on GitHub takes its notes from the matching section below.
 
+## 2.25.2
+
+### 🔒 Security
+
+- Addons from the hub and `slidesk upgrade` are unpacked by Bun itself instead of the `tar` package: an archive holding a symbolic or hard link, an absolute path or a `..` is refused, and nothing outside the target directory is written.
+
 ## 2.25.1
 
 ### 🐛 Fixes
