@@ -1,8 +1,7 @@
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, rm, stat } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { BunFile } from "bun";
-import { create } from "tar";
 import { CliError } from "./cliError";
 
 const TIMEOUT = 60_000;
@@ -32,6 +31,23 @@ export const withTempDir = async <T>(use: (dir: string) => Promise<T>) => {
   }
 };
 
+/** Packs the files of `entries` (files or directories of `cwd`) into a gzipped tarball. */
+export const packTarball = async (cwd: string, entries: string[]) => {
+  const files: Record<string, Blob> = {};
+  for (const entry of entries) {
+    if (!(await stat(join(cwd, entry))).isDirectory()) {
+      files[entry] = Bun.file(join(cwd, entry));
+      continue;
+    }
+    const glob = new Bun.Glob("**");
+    // the history of an addon kept in git, and its remote, stay local
+    for await (const path of glob.scan({ cwd: join(cwd, entry), dot: true }))
+      if (!/(?:^|\/)\.git(?:\/|$)/.test(path))
+        files[`${entry}/${path}`] = Bun.file(join(cwd, entry, path));
+  }
+  return new Bun.Archive(files, { compress: "gzip" }).blob();
+};
+
 /** Packs `entries` of `cwd` into a temporary gzipped tarball handed to `use`. */
 export const withTarball = <T>(
   cwd: string,
@@ -40,8 +56,6 @@ export const withTarball = <T>(
 ) =>
   withTempDir(async (dir) => {
     const file = join(dir, "link.tgz");
-    // the history of an addon kept in git, and its remote, stay local
-    const filter = (path: string) => !/(?:^|\/)\.git(?:\/|$)/.test(path);
-    await create({ gzip: true, file, cwd, filter }, entries);
+    await Bun.write(file, await packTarball(cwd, entries));
     return use(Bun.file(file));
   });

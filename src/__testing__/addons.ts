@@ -1,7 +1,6 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
-import { create } from "tar";
+import { join } from "node:path";
 
 /** Raised in place of process.exit so a command action stops the way it would in production. */
 export class ExitError extends Error {
@@ -30,22 +29,16 @@ export const useTempCwd = () => {
 };
 
 /** Builds a real gzipped tarball whose entries live under `root`, and returns it as a Blob. */
-export const makeTarball = async (
-  root: string,
-  files: Record<string, string>,
-) => {
-  const staging = mkdtempSync(join(tmpdir(), "slidesk-tar-"));
-  for (const [name, content] of Object.entries(files)) {
-    const target = join(staging, root, name);
-    mkdirSync(dirname(target), { recursive: true });
-    writeFileSync(target, content);
-  }
-  const tarball = join(staging, "addon.tgz");
-  await create({ gzip: true, file: tarball, cwd: staging }, [root]);
-  const blob = new Blob([await Bun.file(tarball).arrayBuffer()]);
-  rmSync(staging, { recursive: true, force: true });
-  return blob;
-};
+export const makeTarball = (root: string, files: Record<string, string>) =>
+  new Bun.Archive(
+    Object.fromEntries(
+      Object.entries(files).map(([name, content]) => [
+        `${root}/${name}`,
+        content,
+      ]),
+    ),
+    { compress: "gzip" },
+  ).blob();
 
 /** A fetch stub recording the urls it was called with. */
 export const recordingFetch = (
