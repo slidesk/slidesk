@@ -270,9 +270,11 @@ if (page) {
     await Bun.sleep(1000);
     present = start();
     await waitFor(`http://localhost:${port}/`);
+    // the socket opens before window.onload restores the slide from the hash:
+    // slides is set by onload, which then runs to its end
     await until(
       page,
-      "window.__marker === undefined && window.slidesk?.io?.readyState === 1",
+      "window.__marker === undefined && window.slidesk?.io?.readyState === 1 && window.slidesk.slides?.length",
     );
     const state = await page.evaluate<string>(
       "JSON.stringify([window.__marker ?? 'reloaded', window.slidesk.io?.readyState, window.slidesk.currentSlide])",
