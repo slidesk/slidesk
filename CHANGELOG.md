@@ -15,6 +15,7 @@ All notable changes to SliDesk. Each release on GitHub takes its notes from the 
 ### 🧰 Internals
 
 - The documentation site is deployed in a job of its own, after the build: the deploy ran right after the upload and did not always find the site yet. It can also be deployed again by hand, without a commit.
+- The smoke test of a page reconnecting to a restarted `present` waits for the page to load before checking its slide: on a slow runner (Windows), it read the slide before the page restored it from the URL.
 
 ## 2.25.2
 
