@@ -1,6 +1,21 @@
 name: Quality
 
-on: push
+# macOS runners are scarce: a job waiting more than 15 minutes for one is
+# cancelled. Fewer runs keep the queue short: none for a tag (its commit was
+# already checked), none for a commit touching only the docs (README,
+# CHANGELOG…), and a newer push cancels the run it replaces.
+on:
+  push:
+    branches: ["**"]
+    paths-ignore:
+      - "docs/**"
+      - "*.md"
+      - "zensical.toml"
+      - ".github/workflows/docs.yml"
+
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   sonarqube:
