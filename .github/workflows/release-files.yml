@@ -24,13 +24,13 @@ jobs:
     environment: build
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       # the notes of a release are its section of CHANGELOG.md
       - name: Extract release notes
         run: awk -v v="${{ github.ref_name }}" '/^## /{f = ($2 == v); next} f' CHANGELOG.md > notes.md
       - name: Create Release
         id: create_release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           name: ${{ github.ref_name }}
           draft: false
@@ -74,7 +74,7 @@ jobs:
     steps:
       - uses: oven-sh/setup-bun@v2
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - run: bun install
       - run: bun make:exe ${{ matrix.compile_options }}
       # bun 1.4 left an invalid ad-hoc signature, and macOS kills such a
@@ -93,15 +93,8 @@ jobs:
         id: release_package
         run: |
             install -m 755 ./exe/slidesk slidesk_${{ matrix.release_suffix }}
-      - name: Compress action step
-        uses: a7ul/tar-action@v1.2.0
-        id: compress
-        with:
-          command: c
-          cwd: .
-          files: |
-            ./slidesk_${{ matrix.release_suffix }}
-          outPath: ./slidesk_${{ matrix.release_suffix }}.tar.gz
+      - name: Compress
+        run: tar czf slidesk_${{ matrix.release_suffix }}.tar.gz ./slidesk_${{ matrix.release_suffix }}
       - name: Compute sha
         id: compute_sha
         run: |
@@ -109,7 +102,7 @@ jobs:
             sha_value="${{ matrix.sha_field }}"
             echo "output_${sha_value}=${{ matrix.sha_field }}-$sha" >> "$GITHUB_OUTPUT"
       - name: Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # This token is provided by Actions, you do not need to create your own token
         with:
@@ -124,12 +117,12 @@ jobs:
     steps:
       - uses: oven-sh/setup-bun@v2
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - run: bun install
       - run: bun build src/index.ts --compile --minify --target=bun-windows-x64 --outfile slidesk.exe
       - run: zip slidesk_windows.zip slidesk.exe
       - name: Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
@@ -180,22 +173,22 @@ jobs:
     needs: build_release
     steps:
       - name: Check out the repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Log in to Docker Hub
-        uses: docker/login-action@v3
+        uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKER_LOGIN }}
           password: ${{ secrets.DOCKER_TOKEN }}
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
 
-      - uses: docker/metadata-action@v5
+      - uses: docker/metadata-action@v6
         id: metadata
 
       - name: Build and push
-        uses: docker/bake-action@v6
+        uses: docker/bake-action@v7
         env:
           TAG_VERSION: ${{ github.ref_name }}
         with:
@@ -209,7 +202,7 @@ jobs:
     steps:
       - uses: oven-sh/setup-bun@v2
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - run: bun install
       - run: bun make:exe
       - name: create sample script
@@ -226,7 +219,7 @@ jobs:
           maintainer: "Sylvain Gougouzian <sylvain@gougouzian.fr>"
           version: ${{ github.ref_name }}
       - name: Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # This token is provided by Actions, you do not need to create your own token
         with:
