@@ -2,6 +2,12 @@
 
 All notable changes to SliDesk. Each release on GitHub takes its notes from the matching section below.
 
+## Unreleased
+
+### 🐛 Fixes
+
+- Presentations are readable on phones: in portrait, the "rotate your device" message shows upright instead of rotating the page under it; tapping a link, a button or a field in a slide works again; the page no longer reloads when the mobile address bar shows or hides, only when the width changes.
+
 ## 2.25.2
 
 ### 🔒 Security
