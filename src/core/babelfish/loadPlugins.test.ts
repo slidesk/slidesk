@@ -91,6 +91,21 @@ describe("loadPlugins function", () => {
     rmSync(tempDir, { recursive: true });
   });
 
+  it("should skip a plugin naming a file outside of the talk", async () => {
+    const tempDir = `${mkdtempSync(join(tmpdir(), "slidesk-test-"))}/`;
+    writeFileSync(`${tempDir}secret.txt`, "TOP SECRET");
+    mkdirSync(`${tempDir}talk/plugins/evil`, { recursive: true });
+    for (const file of ["../secret.txt", `${tempDir}secret.txt`]) {
+      writeFileSync(
+        `${tempDir}talk/plugins/evil/plugin.json`,
+        JSON.stringify({ addHTMLFromFiles: [file] }),
+      );
+      expect(await loadPlugins(`${tempDir}talk`, {})).toEqual([]);
+      expect(String(captured.warns)).toContain("is outside of the talk");
+    }
+    rmSync(tempDir, { recursive: true });
+  });
+
   it("should handle addHTMLFromFiles", async () => {
     const tempDir = `${mkdtempSync(join(tmpdir(), "slidesk-test-"))}/`;
     mkdirSync(`${tempDir}plugins/myplugin`, { recursive: true });

@@ -1,5 +1,5 @@
 import { existsSync } from "node:fs";
-import { dirname, relative } from "node:path";
+import { dirname, isAbsolute, relative } from "node:path";
 
 /**
  * A plugin being written (empty or half-typed plugin.json, a file it names
@@ -22,13 +22,17 @@ export const skipBrokenPlugin = async <T>(
 
 /**
  * A plugin file is looked up next to the directory holding the plugins (the
- * talk, its COMMON_DIR or a theme), then, as before, in the talk itself.
+ * talk, its COMMON_DIR or a theme), then, as before, in the talk itself. It
+ * must stay there: a plugin from the hub naming `../../.ssh/id_rsa` would put
+ * that file in the talk, then online.
  */
 export const pluginFilePath = (
   pluginsDir: string,
   talkdir: string,
   file: string,
 ) => {
+  if (isAbsolute(file) || file.split(/[\\/]/).includes(".."))
+    throw new Error(`${file} is outside of the talk`);
   const own = `${dirname(pluginsDir)}/${file}`;
   return existsSync(own) ? own : `${talkdir}/${file}`;
 };

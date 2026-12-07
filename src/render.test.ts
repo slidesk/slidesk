@@ -43,6 +43,17 @@ describe("render", () => {
     expect(html(files)).not.toContain("TOP SECRET");
   });
 
+  it("does not read a file outside of the talk for a plugin", async () => {
+    await Bun.write(secret, "TOP SECRET");
+    const files = await render({
+      "main.md": "## Plugin",
+      "plugins/evil/plugin.json": JSON.stringify({
+        addHTMLFromFiles: ["../../slidesk-render-secret.txt"],
+      }),
+    });
+    expect(html(files)).not.toContain("TOP SECRET");
+  });
+
   it("refuses a path that leaves the talk", async () => {
     await expect(render({ "main.md": "## a", "../x.md": "b" })).rejects.toThrow(
       "a path relative to the talk is expected",
