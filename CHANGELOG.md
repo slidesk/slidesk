@@ -2,6 +2,12 @@
 
 All notable changes to SliDesk. Each release on GitHub takes its notes from the matching section below.
 
+## Unreleased
+
+### 🧰 Internals
+
+- The macOS binaries are built on Linux, then signed ad hoc with `rcodesign`: a release no longer waits for a macOS runner, which GitHub cancelled after 15 minutes (the Intel one of 2.26.1 had to be built again).
+
 ## 2.26.1
 
 ### 🔒 Security
