@@ -74,12 +74,15 @@ describe("withTarball", () => {
       mkdirSync(join(dir, "my-theme/.git"), { recursive: true });
       writeFileSync(join(dir, "my-theme/.git/config"), "token");
       writeFileSync(join(dir, "my-theme/.gitignore"), "");
-      writeFileSync(join(dir, "my-theme/theme.json"), "{}");
+      writeFileSync(join(dir, "my-theme/theme.json"), '{"name":"x"}');
       const entries: string[] = [];
+      let theme = "";
       await withTarball(dir, ["my-theme"], async (tarball) => {
-        const archive = new Bun.Archive(await tarball.bytes());
-        entries.push(...(await archive.files()).keys());
+        const files = await new Bun.Archive(await tarball.bytes()).files();
+        entries.push(...files.keys());
+        theme = (await files.get("my-theme/theme.json")?.text()) ?? "";
       });
+      expect(theme).toBe('{"name":"x"}');
       expect(entries.sort()).toEqual([
         "my-theme/.gitignore",
         "my-theme/theme.json",

@@ -33,17 +33,20 @@ export const withTempDir = async <T>(use: (dir: string) => Promise<T>) => {
 
 /** Packs the files of `entries` (files or directories of `cwd`) into a gzipped tarball. */
 export const packTarball = async (cwd: string, entries: string[]) => {
-  const files: Record<string, Blob> = {};
+  // the bytes, not Bun.file: Bun 1.4 archives a lazy file as an empty entry
+  const files: Record<string, Uint8Array> = {};
   for (const entry of entries) {
     if (!(await stat(join(cwd, entry))).isDirectory()) {
-      files[entry] = Bun.file(join(cwd, entry));
+      files[entry] = await Bun.file(join(cwd, entry)).bytes();
       continue;
     }
     const glob = new Bun.Glob("**");
     // the history of an addon kept in git, and its remote, stay local
     for await (const path of glob.scan({ cwd: join(cwd, entry), dot: true }))
       if (!/(?:^|\/)\.git(?:\/|$)/.test(path))
-        files[`${entry}/${path}`] = Bun.file(join(cwd, entry, path));
+        files[`${entry}/${path}`] = await Bun.file(
+          join(cwd, entry, path),
+        ).bytes();
   }
   return new Bun.Archive(files, { compress: "gzip" }).blob();
 };

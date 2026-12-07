@@ -2,6 +2,12 @@
 
 All notable changes to SliDesk. Each release on GitHub takes its notes from the matching section below.
 
+## Unreleased
+
+### 🐛 Fixes
+
+- `slidesk link host` and the publication of an addon send their files again: since 2.25.2, every file of the archive was empty, and a hosted talk showed a blank page.
+
 ## 2.26.3
 
 ### 🐛 Fixes
