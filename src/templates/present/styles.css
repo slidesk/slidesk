@@ -226,27 +226,18 @@ body {
 @media screen and (min-width: 320px) and (max-width: 767px) and (
     orientation: portrait
   ) {
-  html {
-    transform: rotate(-90deg);
-    transform-origin: left top;
-    width: 100vh;
-    height: 100vw;
-    overflow-x: hidden;
-    position: absolute;
-    top: 100%;
-    left: 0;
-  }
-
+  /* the slides are hidden behind this message until the device is turned */
   body::before {
     content: "Please rotate ⟳ your device to view this presentation.";
-    position: absolute;
+    position: fixed;
+    inset: 0;
+    padding: 16px;
     font-size: 5vw;
+    text-align: center;
     color: #333;
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 100vh;
-    height: 100vw;
     background-color: #fff;
     z-index: 1000;
   }

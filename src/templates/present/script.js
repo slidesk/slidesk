@@ -266,7 +266,9 @@ window.onload = () => {
   window.slidesk.changeSlide();
   document.querySelectorAll(".sd-slide").forEach((slide, _) => {
     slide.addEventListener("touchstart", (e) => {
-      e.preventDefault();
+      // a tap on a link or a field must still turn into a click
+      if (!e.target.closest?.("a, button, input, textarea, select, label"))
+        e.preventDefault();
       window.slidesk.touchStart = e.touches[0].pageX;
       window.slidesk.touchMove = e.touches[0].pageX;
     });
@@ -294,9 +296,13 @@ window.onload = () => {
     window.slidesk.fullscreenChange = Date.now();
     clearTimeout(window.slidesk.timeoutResize);
   });
+  // on mobile the address bar showing or hiding only changes the height:
+  // images are sized from the width, so only a new width needs a reload
+  window.slidesk.viewportWidth = window.innerWidth;
   window.addEventListener("resize", () => {
     clearTimeout(window.slidesk.timeoutResize);
     if (Date.now() - window.slidesk.fullscreenChange < 1000) return;
+    if (window.innerWidth === window.slidesk.viewportWidth) return;
     window.slidesk.timeoutResize = setTimeout(() => {
       window.location.reload();
     }, 250);
