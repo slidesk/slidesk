@@ -8,6 +8,14 @@ All notable changes to SliDesk. Each release on GitHub takes its notes from the 
 
 - Presentations are readable on phones: in portrait, the "rotate your device" message shows upright instead of rotating the page under it; tapping a link, a button or a field in a slide works again; the page no longer reloads when the mobile address bar shows or hides, only when the width changes.
 
+### 📝 Documentation
+
+- The [`slidesk skills`](https://slidesk.github.io/slidesk/reference/commands/skills/) page is in the menu of the site, the plugin hooks page says a hook that throws does not stop the others, and managing addons says which archives from the hub are refused.
+
+### 🧰 Internals
+
+- The documentation site is deployed in a job of its own, after the build: the deploy ran right after the upload and did not always find the site yet. It can also be deployed again by hand, without a commit.
+
 ## 2.25.2
 
 ### 🔒 Security
