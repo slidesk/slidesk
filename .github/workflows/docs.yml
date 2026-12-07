@@ -3,6 +3,8 @@ on:
   push:
     branches:
       - main
+  # a failed deploy is restarted with a fresh run: rerunning it finds two artifacts
+  workflow_dispatch:
 permissions:
   contents: read
   pages: write
