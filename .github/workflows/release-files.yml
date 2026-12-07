@@ -82,13 +82,13 @@ jobs:
       - name: Re-sign macOS binary
         if: matrix.macos
         env:
-          RCODESIGN: apple-codesign-0.29.0-x86_64-unknown-linux-musl
-          RCODESIGN_SHA: dbe85cedd8ee4217b64e9a0e4c2aef92ab8bcaaa41f20bde99781ff02e600002
+          TOOL: apple-codesign-0.29.0-x86_64-unknown-linux-musl
+          TOOL_SHA: dbe85cedd8ee4217b64e9a0e4c2aef92ab8bcaaa41f20bde99781ff02e600002
         run: |
-            curl -fsSL -o rcodesign.tar.gz "https://github.com/indygreg/apple-platform-rs/releases/download/apple-codesign%2F0.29.0/$RCODESIGN.tar.gz"
-            echo "$RCODESIGN_SHA  rcodesign.tar.gz" | sha256sum -c -
+            curl -fsSL -o rcodesign.tar.gz "https://github.com/indygreg/apple-platform-rs/releases/download/apple-codesign%2F0.29.0/$TOOL.tar.gz"
+            echo "$TOOL_SHA  rcodesign.tar.gz" | sha256sum -c -
             tar xzf rcodesign.tar.gz
-            "./$RCODESIGN/rcodesign" sign ./exe/slidesk
+            "./$TOOL/rcodesign" sign ./exe/slidesk
       - name: Rename release package
         id: release_package
         run: |
