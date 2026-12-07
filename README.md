@@ -81,8 +81,9 @@ More in [Why SliDesk?](https://slidesk.github.io/slidesk/explanation/why-slidesk
 ## Install
 
 ```sh
-brew install gouz/tools/slidesk   # macOS / Linux
-bunx slidesk                      # anywhere Bun runs
+curl -fsSL https://slidesk.link/install.sh | sh   # macOS / Linux
+brew install gouz/tools/slidesk                   # macOS / Linux
+bunx slidesk                                      # anywhere Bun runs
 ```
 
 `slidesk upgrade` then gets the latest release.

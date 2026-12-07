@@ -2,6 +2,12 @@
 
 All notable changes to SliDesk. Each release on GitHub takes its notes from the matching section below.
 
+## Unreleased
+
+### 📝 Documentation
+
+- [Install in one line](https://slidesk.github.io/slidesk/tutorials/01-installation/) on macOS and Linux: `curl -fsSL https://slidesk.link/install.sh | sh` puts the binary of the latest release in `~/.local/bin`.
+
 ## 2.26.0
 
 ### ✨ Features

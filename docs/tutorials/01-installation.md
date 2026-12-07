@@ -2,6 +2,18 @@
 
 SliDesk can be installed in several ways. Choose the one that suits you best.
 
+## Install script (macOS / Linux)
+
+```sh
+curl -fsSL https://slidesk.link/install.sh | sh
+```
+
+It downloads the binary of the latest release for your system into `~/.local/bin`, and tells you how to add it to your `PATH` if needed. Set `SLIDESK_VERSION=2.26.0` for a given release, `SLIDESK_INSTALL_DIR` for another directory:
+
+```sh
+curl -fsSL https://slidesk.link/install.sh | SLIDESK_INSTALL_DIR=~/bin sh
+```
+
 ## Homebrew (macOS / Linux)
 
 ```sh
