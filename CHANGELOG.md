@@ -4,6 +4,10 @@ All notable changes to SliDesk. Each release on GitHub takes its notes from the 
 
 ## Unreleased
 
+### 🐛 Fixes
+
+- A presentation shown where `localStorage` is refused (a sandboxed iframe such as the [playground](https://slidesk.link/playground) preview, some private windows) changes slides again: saving the state for the speaker view threw, and stopped the slide change.
+
 ### 🧰 Internals
 
 - The macOS binaries are built on Linux, then signed ad hoc with `rcodesign`: a release no longer waits for a macOS runner, which GitHub cancelled after 15 minutes (the Intel one of 2.26.1 had to be built again).

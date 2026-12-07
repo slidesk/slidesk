@@ -246,6 +246,36 @@ if (page) {
     );
     await files.stop(true);
 
+    // sandboxed, like the preview of an online editor: localStorage throws,
+    // the slides must still move
+    const sandboxed = Bun.serve({
+      port: 0,
+      fetch: (req) => {
+        const path = new URL(req.url).pathname;
+        const file = Bun.file(
+          join(exported, path === "/" ? "index.html" : path),
+        );
+        return file.size
+          ? new Response(file, {
+              headers: {
+                "Content-Security-Policy": "sandbox allow-scripts",
+              },
+            })
+          : new Response("", { status: 404 });
+      },
+    });
+    await page.goto(`http://localhost:${sandboxed.port}/index.html`);
+    await until(page, "window.slidesk?.slides?.length");
+    const moved = await page.evaluate<string>(
+      "(() => { let storage = 'allowed'; try { localStorage.length; } catch (_) { storage = 'refused'; } window.slidesk.next(); return storage + ':' + window.slidesk.currentSlide; })()",
+    );
+    check(
+      "a sandboxed page without localStorage still changes slides",
+      moved === "refused:1",
+      moved,
+    );
+    await sandboxed.stop(true);
+
     // a page left open reconnects when present is restarted
     const port = 18807;
     const live = talk(port);

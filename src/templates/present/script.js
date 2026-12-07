@@ -43,6 +43,17 @@ window.slidesk.connect = (retry = 0) => {
 
 if (window.location.origin !== "file://") window.slidesk.connect();
 
+// the speaker view of a static export follows the slides through
+// localStorage; a sandboxed iframe (an online editor) or a private window may
+// refuse it, and the slides must still move
+window.slidesk.store = (key, value) => {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch (_) {
+    // no speaker view to sync, nothing to do
+  }
+};
+
 window.slidesk.setupChannel = () => {
   if (!window.slidesk.channel) {
     window.slidesk.channel = new BroadcastChannel("slidesk_sync");
@@ -116,7 +127,7 @@ window.slidesk.changeSlide = () => {
     totalSlides: window.slidesk.slides.length,
     timestamp: Date.now(),
   };
-  localStorage.setItem("slidesk_current_slide", JSON.stringify(slideData));
+  window.slidesk.store("slidesk_current_slide", slideData);
 
   if (
     window.slidesk.io &&
@@ -246,13 +257,10 @@ window.slidesk.saveCheckpoints = () => {
   window.slidesk.slides.forEach((slide, idx) => {
     timerCheckpoints[idx] = slide.getAttribute("data-timer-checkpoint");
   });
-  localStorage.setItem(
-    "slidesk_checkpoints",
-    JSON.stringify({
-      timerCheckpoints,
-      nbSlides: window.slidesk.slides.length,
-    }),
-  );
+  window.slidesk.store("slidesk_checkpoints", {
+    timerCheckpoints,
+    nbSlides: window.slidesk.slides.length,
+  });
 };
 
 window.onload = () => {
