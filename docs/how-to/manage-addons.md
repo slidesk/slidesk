@@ -28,6 +28,8 @@ Plugins, templates and themes land in their own directory, for instance `plugins
 
 Installing an addon that is already there replaces it, files of the previous version included.
 
+An archive from the hub is refused when it holds a symbolic or hard link, an absolute path, a path that leads outside of it (`..`), or more than 500 MB once unpacked: nothing is installed and the command fails.
+
 ## Install from a git repository
 
 An addon that is not on the hub installs from its git repository:

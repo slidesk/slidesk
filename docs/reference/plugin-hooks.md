@@ -17,6 +17,8 @@ Plugins are defined by a `plugin.json` file. Each key corresponds to a hook:
 | `addRoutes` | string | Path to a `.mjs` file imported on server launch (HTTP routes) |
 | `tags` | string[] | Keywords for searching the plugin on the hub |
 
+Each plugin's `onSlideChange` and `onSpeakerViewSlideChange` runs on its own: when one throws, the error is logged in the console with the plugin name, and the other plugins' hooks still run.
+
 ## Plugin structure
 
 ```
