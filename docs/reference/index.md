@@ -12,3 +12,4 @@ Technical documentation for SliDesk commands, options, configuration, syntax, an
 - [SliDesk API](slidesk-api) — `window.slidesk` runtime reference
 - [WebSocket protocol](websocket-protocol) — real-time sync protocol between presentation and speaker view
 - [Template format](template-format) — .sdt format reference
+- [Render API](render-api) — `slidesk/render`, to build a talk from a server

@@ -55,6 +55,7 @@ nav = [
         "reference/websocket-protocol.md",
         "reference/plugin-hooks.md",
         "reference/template-format.md",
+        "reference/render-api.md",
 
         { Commands = [
             "reference/commands/component.md",

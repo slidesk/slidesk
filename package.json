@@ -26,6 +26,14 @@
   "homepage": "https://slidesk.github.io/slidesk/",
   "bugs": "https://github.com/slidesk/slidesk/issues",
   "main": "bin/index.js",
+  "exports": {
+    ".": "./bin/index.js",
+    "./render": {
+      "types": "./render.d.mts",
+      "default": "./bin/render.js"
+    },
+    "./package.json": "./package.json"
+  },
   "bin": {
     "slidesk": "bin/index.js"
   },
@@ -50,7 +58,7 @@
   },
   "scripts": {
     "test": "bun test --coverage",
-    "make": "bun build src/index.ts --outdir bin --minify --target bun",
+    "make": "bun build src/index.ts src/render.ts --outdir bin --minify --target bun",
     "prepublishOnly": "bun run make",
     "make:exe": "bun build src/index.ts --outfile exe/slidesk --compile --minify",
     "dev": "bun src/index.ts",

@@ -9,6 +9,7 @@ All notable changes to SliDesk. Each release on GitHub takes its notes from the 
 - **[Overview of the slides](https://slidesk.github.io/slidesk/reference/commands/present/)**: press `o` while presenting to see every slide in a grid, click one to go to it; `o` or Esc closes it. `window.slidesk.overview()` opens it from a plugin.
 - **[Export as images](https://slidesk.github.io/slidesk/how-to/export-pdf-pptx/)**: `slidesk export -t png` writes one 1920x1080 image per slide, and per step it reveals, into a directory named after the talk (`01.png`, `02.png`, `02-2.png`…): for a thumbnail, a social post or a blog article.
 - **Code and maths from the first slide**: [`slidesk create`](https://slidesk.github.io/slidesk/reference/commands/create/) installs the `@gouz/shiki` and `@gouz/maths` plugins next to the `@gouz/split` template, and its starter talk has a slide of formulas. Remove one with `slidesk plugin remove`.
+- **[`slidesk/render`](https://slidesk.github.io/slidesk/reference/render-api/)**: builds a talk given as its files and returns its static site, for a server rendering talks such as an online editor. Made for talks written by others: paths outside the talk, components and `COMMON_DIR` are refused, and the build runs in a process of its own, with no environment and a timeout.
 - **[llms.txt](https://slidesk.github.io/slidesk/llms.txt)** on the documentation site, for AI assistants, and a README section to go from an idea to a talk with one.
 
 ### 🐛 Fixes
