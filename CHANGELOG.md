@@ -2,6 +2,12 @@
 
 All notable changes to SliDesk. Each release on GitHub takes its notes from the matching section below.
 
+## Unreleased
+
+### 🐛 Fixes
+
+- The binaries in the release archives (`slidesk_mac.tar.gz`, `slidesk_linux-amd.tar.gz`…) are executable: no more `chmod +x` after extracting them.
+
 ## 2.26.2
 
 ### 🐛 Fixes

@@ -92,7 +92,7 @@ jobs:
       - name: Rename release package
         id: release_package
         run: |
-            cat ./exe/slidesk > slidesk_${{ matrix.release_suffix }}
+            install -m 755 ./exe/slidesk slidesk_${{ matrix.release_suffix }}
       - name: Compress action step
         uses: a7ul/tar-action@v1.2.0
         id: compress
