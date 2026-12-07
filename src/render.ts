@@ -121,11 +121,12 @@ const render = async (files: RenderFiles, options: RenderOptions = {}) => {
 if (import.meta.main) {
   const [out, lang, theme] = process.argv.slice(2);
   try {
-    await save(".", {
-      target: out,
-      lang: lang || undefined,
-      theme: theme || undefined,
-    });
+    // a static site, like slidesk save: the keyboard drives it
+    await save(
+      ".",
+      { target: out, lang: lang || undefined, theme: theme || undefined },
+      { slidesk: { deployed: true } },
+    );
   } catch (e) {
     console.error(e instanceof CliError ? e.message : e);
     process.exit(1);

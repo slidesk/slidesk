@@ -18,6 +18,10 @@ describe("render", () => {
     expect(html(files)).toContain("from the playground");
     expect(Object.keys(files)).toContain("slidesk.css");
     expect(Object.keys(files)).toContain("slidesk.js");
+    // like slidesk save: a static site the keyboard drives
+    expect(new TextDecoder().decode(files["slidesk.js"])).toContain(
+      "deployed: true",
+    );
   });
 
   it("resolves the includes and the translations of the talk", async () => {

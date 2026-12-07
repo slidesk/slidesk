@@ -8,6 +8,10 @@ All notable changes to SliDesk. Each release on GitHub takes its notes from the 
 
 - A plugin can no longer name a file outside of the talk in `addHTMLFromFiles`, `addWS` or `addRoutes` (`../../.ssh/id_rsa`, an absolute path): such a plugin is skipped with a warning. A plugin from the hub could put any file of the speaker in the talk, then online when it is saved or hosted; `slidesk/render` could read the files of the server rendering it.
 
+### 🐛 Fixes
+
+- A talk built by `slidesk/render` is a static site like one saved with `slidesk save`: the keyboard drives it.
+
 ### 📝 Documentation
 
 - [Install in one line](https://slidesk.github.io/slidesk/tutorials/01-installation/) on macOS and Linux: `curl -fsSL https://slidesk.link/install.sh | sh` puts the binary of the latest release in `~/.local/bin`.
