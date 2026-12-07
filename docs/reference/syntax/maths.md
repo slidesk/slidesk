@@ -1,6 +1,6 @@
 # Maths
 
-SliDesk shows LaTeX formulas with the `@gouz/maths` plugin, which bundles [KaTeX](https://katex.org) and works offline:
+SliDesk shows LaTeX formulas with the `@gouz/maths` plugin, which bundles [KaTeX](https://katex.org) and works offline. `slidesk create` installs it in a new talk; add it to an older one with:
 
 ```sh
 slidesk plugin install @gouz/maths

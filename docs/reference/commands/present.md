@@ -42,6 +42,7 @@ Type a number        jump to that slide
 | Home / End | First / last slide |
 | b or . | Black screen, press again to come back |
 | f | Toggle fullscreen |
+| o | Overview of every slide: click one to go to it, `o` or Esc to close |
 | Esc | Exit fullscreen |
 
 Swipe gestures are supported on touch devices.

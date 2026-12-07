@@ -15,7 +15,7 @@ That is the gap SliDesk fills. Markdown-first tools stay minimal and leave i18n 
 | Authoring format | Markdown | Markdown + Vue | HTML / Markdown | Typst markup | Markdown (`.md` / `.sdf`) |
 | Runtime you must learn | — | Vue + Vite | JS API | Typst language + a slides package (Touying, Polylux) | — |
 | Install footprint | Node / CLI | Node project | Node project | single binary | single Bun binary |
-| Output | HTML, PDF, PPTX | web app, PDF, PPTX | web page (PDF via print) | PDF (HTML experimental) | web page, PDF, PPTX |
+| Output | HTML, PDF, PPTX | web app, PDF, PPTX | web page (PDF via print) | PDF (HTML experimental) | web page, PDF, PPTX, PNG |
 | Multi-language from one source | ✗ | ✗ | ✗ | ✗ (scriptable with `sys.inputs`) | ✅ `.lang.json` + `--lang` |
 | Slide includes | ✗ (plugin / preprocessor) | per file, via `src:` frontmatter | external Markdown per section | per file, `#include` | ✅ file **or** directory, one line |
 | Audience follows on their own device | ✗ | on the network (`--remote`) | via a plugin and a socket server (multiplex) | ✗ (PDF) | ✅ on the network, or hosted on slidesk.link |
@@ -24,13 +24,13 @@ That is the gap SliDesk fills. Markdown-first tools stay minimal and leave i18n 
 | Present from a terminal | ✗ | ✗ | ✗ | ✗ | ✅ telnet |
 | Theme generated from a website | ✗ | ✗ | ✗ | ✗ | ✅ `slidesk design` |
 | Embed raw HTML / Vue / React / Svelte | limited | Vue-centric | ✅ | ✗ (PDF) | ✅ unrestricted |
-| Code highlighting | ✅ | ✅ Shiki | ✅ bundled plugin | ✅ | via plugin (`@gouz/shiki`, `@gouz/highlightjs`) |
-| Math (LaTeX) | ✅ KaTeX / MathJax | ✅ KaTeX | ✅ bundled plugin | ✅ native | via plugin (`@gouz/maths`, KaTeX) |
+| Code highlighting | ✅ | ✅ Shiki | ✅ bundled plugin | ✅ | ✅ `@gouz/shiki`, set up by `slidesk create` (or `@gouz/highlightjs`) |
+| Math (LaTeX) | ✅ KaTeX / MathJax | ✅ KaTeX | ✅ bundled plugin | ✅ native | ✅ `@gouz/maths` (KaTeX), set up by `slidesk create` |
 | Step-by-step reveal | fragmented lists | ✅ `v-click` | ✅ fragments | ✅ `#pause` (Touying, Polylux) | via plugin (`@gouz/steps`) |
-| Overview of all slides | ✗ | ✅ | ✅ | via pdfpc | ✗ |
+| Overview of all slides | ✗ | ✅ | ✅ | via pdfpc | ✅ `o` |
 | Draw on slides while presenting | ✗ | ✅ | via plugin (chalkboard) | via pdfpc | ✗ |
 | Live preview in the editor | ✅ VS Code | ✅ VS Code | ✗ | ✅ Tinymist, typst.app | ✗ live reload in the browser; the VS Code extension only colours the syntax |
-| Export slides as images | ✅ PNG | ✅ PNG | via DeckTape | ✅ PNG / SVG | ✗ |
+| Export slides as images | ✅ PNG | ✅ PNG | via DeckTape | ✅ PNG / SVG | ✅ PNG |
 | Ecosystem and community | large | large | very large | growing | small |
 
 To be precise about where SliDesk actually differs:

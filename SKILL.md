@@ -23,10 +23,10 @@ components, and plugins. Slide files use `.md` or `.sdf` (SliDesk Format) extens
 ```sh
 slidesk [options] [talk-dir]     # 'present' is the default subcommand; talk-dir defaults to cwd
 
-slidesk create my-talk           # scaffold a new talk (prompts for title, installs @gouz/split)
+slidesk create my-talk           # scaffold a new talk (prompts for title, installs @gouz/split, @gouz/shiki and @gouz/maths)
 slidesk my-talk                  # present → serves on http://localhost:1337 (shows QR code)
 slidesk save -t public my-talk   # export standalone static HTML site to ./public
-slidesk export -t pdf my-talk    # export to my-talk.pdf (-t pdf | pptx, -o file)
+slidesk export -t pdf my-talk    # export to my-talk.pdf (-t pdf | pptx | png, -o file or directory for png)
 slidesk import deck.pptx -o mine # import a pptx/gslides/slidev/reveal.js deck
 slidesk design https://site.com  # create themes/site-com/theme.css from the colours, fonts and logo of a website
 slidesk deploy -t github my-talk # generate CI/CD files: -t github | gitlab | link
@@ -54,8 +54,8 @@ Flags combine: `slidesk -tn my-talk` = telnet + speaker notes.
 
 | Flag | Meaning |
 |------|---------|
-| `-t, --type <pdf\|pptx>` | output format (default `pdf`) |
-| `-o, --output <file>` | output file (default: slugified `TITLE`) |
+| `-t, --type <pdf\|pptx\|png>` | output format (default `pdf`) |
+| `-o, --output <file>` | output file, or directory for `png` (default: slugified `TITLE`) |
 | `-n, --notes` | pdf: a page with the speaker notes after each slide |
 | `-c, --conf <file>`, `-l, --lang <code>`, `-T, --theme <name>` | same as `present` |
 
@@ -86,13 +86,14 @@ bookmarks).
 Slides are rendered at 1920x1080, one page per slide and per step revealed by
 a step plugin (`steps`, `sbs`): `pdf` keeps text vectorial and selectable,
 `pptx` embeds one full-bleed capture per page plus the `/* ... */` speaker
-notes as plain text in the notes pane.
+notes as plain text in the notes pane, `png` writes `01.png`, `02.png`,
+`02-2.png`… (slide number, then step) into a directory.
 
 ## Terminal navigation
 
 Terminal navigation while presenting: **Enter** = next, **P + Enter** = previous, **Q** = quit,
 type a **number** = jump. Browser: → / Page Down / Space = next, ← / Page Up = previous,
-Home / End = first / last, **b** or **.** = black screen, **f** = fullscreen, swipe on touch screens;
+Home / End = first / last, **b** or **.** = black screen, **f** = fullscreen, **o** = overview of every slide (click one to go to it), swipe on touch screens;
 in the speaker view the same keys drive the talk and ↑ / ↓ scroll the notes.
 
 ## Talk structure
@@ -205,7 +206,7 @@ A plugin is `plugins/<name>/plugin.json` mapping **hooks** to resources:
 
 Presentation view (`index.html`) exposes: `slides`, `currentSlide`, `env`, `domain`, `deployed`,
 `animationTimer`, `io` (WebSocket `/ws`), `channel` (BroadcastChannel fallback), and methods
-`next()`, `previous()`, `goto(num)`, `first()`, `last()`, `black()`, `fullscreen()`, `keys`, `changeSlide()`, `sendMessage(payload)`,
+`next()`, `previous()`, `goto(num)`, `first()`, `last()`, `black()`, `fullscreen()`, `overview()`, `keys`, `changeSlide()`, `sendMessage(payload)`,
 `onSlideChange()`. Speaker view (`notes.html`) exposes timer elements, `checkpoints`,
 `start_timer()`, `notes_up()/notes_down()`, and syncs via the same WebSocket/BroadcastChannel.
 

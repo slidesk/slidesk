@@ -1,10 +1,11 @@
 # export
 
-Export your presentation as a PDF or a PPTX file.
+Export your presentation as a PDF, a PPTX file, or PNG images.
 
 ```sh
 slidesk export mytalk               # mytalk.pdf
 slidesk export -t pptx mytalk       # mytalk.pptx
+slidesk export -t png mytalk        # mytalk/01.png, mytalk/02.png…
 slidesk export -o slides.pdf mytalk
 slidesk export -n mytalk            # with the speaker notes
 ```
@@ -12,8 +13,8 @@ slidesk export -n mytalk            # with the speaker notes
 ## Options
 
 ```
-  -t, --type <format>        pdf or pptx (default: "pdf")
-  -o, --output <file>        output file (default: the slugified title of your talk)
+  -t, --type <format>        pdf, pptx or png (default: "pdf")
+  -o, --output <file>        output file, or directory for png (default: the slugified title of your talk)
   -c, --conf <file>          custom slidesk.toml path
   -l, --lang <code>          language version
   -n, --notes                add a page with the speaker notes after each slide (pdf)
@@ -55,8 +56,13 @@ Slides are rendered at **1920x1080**.
 - **pptx** — one PowerPoint slide per slide, and per step it reveals, each holding a full-bleed 1920x1080
   capture of the rendered slide. Your `/* ... */` speaker notes are exported as
   plain text into the PowerPoint notes pane.
+- **png** — a directory of 1920x1080 images, one per slide and per step it
+  reveals: `01.png`, `02.png`, `02-2.png`… named after the slide number, so they
+  sort in the talk's order. Use them for a thumbnail, a social post or a blog
+  article. An image already in the directory with the same name is replaced,
+  the others are kept.
 
-Both formats go through the talk exactly like presenting, pressing "next" from
+Every format go through the talk exactly like presenting, pressing "next" from
 the first slide to the last: each slide is captured as it renders when you land
 on it, so plugin `onSlideChange` hooks fire and the elements they inject are
 exported too. A step-by-step plugin, such as `@gouz/steps` or `@gouz/sbs`,

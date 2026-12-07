@@ -1,4 +1,4 @@
-# Export to PDF or PPTX
+# Export to PDF, PPTX or images
 
 Hand out your deck, upload it to a conference platform, or drop it into a
 PowerPoint agenda.
@@ -6,6 +6,7 @@ PowerPoint agenda.
 ```sh
 slidesk export my-talk               # my-talk.pdf
 slidesk export -t pptx my-talk       # my-talk.pptx
+slidesk export -t png my-talk        # my-talk/01.png, my-talk/02.png…
 ```
 
 The output file is named after the `TITLE` of your `slidesk.toml` (slugified),
@@ -46,19 +47,20 @@ In a GitHub Actions job:
 - run: bunx slidesk export -t pdf my-talk
 ```
 
-## PDF or PPTX?
+## PDF, PPTX or PNG?
 
-| | pdf | pptx |
-|---|---|---|
-| Slide rendering | vectorial | 1920x1080 image |
-| Selectable text | yes | no |
-| Speaker notes | with `--notes`, as pages | yes, in the notes pane |
-| Bookmarks | one per slide | no |
-| File size | small | a few MB |
-| Editable afterwards | no | slide order and notes |
+| | pdf | pptx | png |
+|---|---|---|---|
+| Slide rendering | vectorial | 1920x1080 image | 1920x1080 images |
+| Selectable text | yes | no | no |
+| Speaker notes | with `--notes`, as pages | yes, in the notes pane | no |
+| Bookmarks | one per slide | no | no |
+| File size | small | a few MB | a few hundred KB an image |
+| Editable afterwards | no | slide order and notes | each image |
 
 Pick **pdf** to share or archive a deck, **pptx** when someone asks for
-"the PowerPoint".
+"the PowerPoint", **png** for a thumbnail, a social post or a blog article:
+one image per slide, in a directory named after the talk.
 
 ## Language versions
 
@@ -71,7 +73,7 @@ slidesk export -l en my-talk -o deck-en.pdf
 
 ## What does not survive the export
 
-Both formats walk the deck like a speaker pressing "next", so plugin
+Every format walks the deck like a speaker pressing "next", so plugin
 `onSlideChange` hooks run for every slide and whatever they render ends up in
 the export. Step-by-step reveals (`@gouz/steps`, `@gouz/sbs`) are unrolled: one
 page per revealed item. What gets lost:

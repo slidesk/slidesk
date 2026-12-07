@@ -9,6 +9,12 @@ import slugify from "../../utils/slugify";
 
 const { log } = console;
 
+const STARTER_ADDONS = [
+  ["template", "@gouz/split"],
+  ["plugin", "@gouz/shiki"],
+  ["plugin", "@gouz/maths"],
+] as const;
+
 const createDefault = async (dirName: string, responseTitle: string) => {
   mkdirSync(dirName, { recursive: true });
   await Promise.all(
@@ -32,19 +38,23 @@ const create = async (talk: string) => {
   log(`Creation of your talk: ${talk}`);
   const responseTitle = await question("What is the title of talk?");
   await createDefault(dirName, responseTitle);
-  try {
-    await addonInstall(
-      "template",
-      "@gouz__split",
-      "https://slidesk.link",
-      false,
-      resolve(dirName),
-    );
-  } catch (e) {
-    // the talk is there: the template can be added later
-    log(
-      `⚠️  The split template was not installed (${e instanceof Error ? e.message : e}), add it later with: slidesk template install @gouz/split`,
-    );
+  // a new talk starts with layouts, highlighted code and maths: each addon
+  // can be removed, and one the hub does not give can be added later
+  for (const [kind, name] of STARTER_ADDONS) {
+    try {
+      await addonInstall(
+        kind,
+        name.replace("/", "__"),
+        "https://slidesk.link",
+        false,
+        resolve(dirName),
+      );
+    } catch (e) {
+      // the talk is there: the addon can be added later
+      log(
+        `⚠️  ${name} was not installed (${e instanceof Error ? e.message : e}), add it later with: slidesk ${kind} install ${name}`,
+      );
+    }
   }
   log("Presentation created");
   log();

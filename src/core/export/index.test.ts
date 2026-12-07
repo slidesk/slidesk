@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, mock } from "bun:test";
-import { existsSync, mkdirSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import {
   browserModuleMock,
@@ -73,6 +73,28 @@ describe("exportTalk", () => {
     expect((await Bun.file(output).bytes()).slice(0, 2)).toEqual(
       new Uint8Array([0x50, 0x4b]),
     );
+  });
+
+  it("writes the png images into a directory when asked for them", async () => {
+    const output = join(scratch, "deck");
+    await exportTalk(fixture, { output, type: "png" });
+    // the fake page shows a single state: the naming is tested in png.test.ts
+    expect(readdirSync(output)).toEqual(["1.png"]);
+    expect((await Bun.file(join(output, "1.png")).bytes()).slice(1, 4)).toEqual(
+      new Uint8Array([0x50, 0x4e, 0x47]),
+    );
+    expect(captured.log()).toContain("(1 image)");
+  });
+
+  it("names the image directory after the talk by default", async () => {
+    const previous = process.cwd();
+    process.chdir(scratch);
+    try {
+      await exportTalk(fixture, { type: "png" });
+      expect(existsSync(join(scratch, "talk/1.png"))).toBe(true);
+    } finally {
+      process.chdir(previous);
+    }
   });
 
   it("names the file after the talk directory by default", async () => {

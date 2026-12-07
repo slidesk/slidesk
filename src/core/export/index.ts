@@ -6,6 +6,7 @@ import progress from "../../utils/progress";
 import slugify from "../../utils/slugify";
 import launch from "../browser";
 import pdf from "./pdf";
+import png from "./png";
 import pptx from "./pptx";
 import prepare from "./prepare";
 import serve from "./serve";
@@ -31,7 +32,8 @@ const exportTalk = async (talkdir: string, options: SliDeskExportOptions) => {
   const target =
     options.output && options.output !== ""
       ? options.output
-      : `${defaultOutput(talkdir, env)}.${type}`;
+      : // the images go to a directory named after the talk
+        `${defaultOutput(talkdir, env)}${type === "png" ? "" : `.${type}`}`;
 
   const server = await serve(files, env, talkdir);
   const page = await launch(WIDTH, HEIGHT);
@@ -43,6 +45,19 @@ const exportTalk = async (talkdir: string, options: SliDeskExportOptions) => {
     const transition = Number(slideskEnv.TRANSITION ?? 300);
     bar = progress(total);
     const onSlide = (num: number) => bar?.update(num);
+    if (type === "png") {
+      const images = await png(page, total, transition, onSlide);
+      bar.stop();
+      await Promise.all(
+        images.map(({ name, data }) =>
+          Bun.write(path.join(target, name), data, { createPath: true }),
+        ),
+      );
+      log(
+        `✅ ${target}/ (${images.length} image${images.length > 1 ? "s" : ""})`,
+      );
+      return;
+    }
     const data =
       type === "pptx"
         ? await pptx(

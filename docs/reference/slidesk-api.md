@@ -23,6 +23,7 @@ Plugins and scripts interact with the presentation at runtime through the global
 | `last()` | function | Go to the last slide |
 | `black()` | function | Toggle the black screen (`sd-black` on `.sd-app`) |
 | `fullscreen()` | function | Toggle fullscreen mode |
+| `overview()` | function | Toggle the overview: a grid of every slide (`.sd-overview`), a click on one goes to it |
 | `keys` | object | Key → action of the keyboard shortcuts (`{ ArrowRight: "next", … }`); the keyboard plugin removes the keys it binds itself |
 | `ignoreKey(event)` | function | Whether a key event is left alone: typing in a field, or a Cmd/Ctrl/Alt shortcut |
 | `changeSlide()` | function | Apply current slide CSS, send sync data, call `onSlideChange()` |

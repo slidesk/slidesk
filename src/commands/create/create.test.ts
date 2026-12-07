@@ -55,9 +55,12 @@ beforeEach(async () => {
   exitSpy.mockClear();
   answer = "My great talk";
   cwd = useTempCwd();
-  // create() finishes by pulling the split template from the hub
+  // create() finishes by pulling the split template and two plugins from the hub
   const tarball = await makeTarball("split", { "split.sdt": "<div></div>" });
-  const { impl } = recordingFetch(async () => new Response(tarball));
+  const plugin = await makeTarball("plugin", { "plugin.json": "{}" });
+  const { impl } = recordingFetch(
+    async (url) => new Response(url.includes("/plugin/") ? plugin : tarball),
+  );
   fetchSpy = spyOn(globalThis, "fetch").mockImplementation(impl as never);
 });
 
@@ -94,6 +97,16 @@ describe("create command", () => {
     ).toBe(true);
   });
 
+  it("installs the shiki and maths plugins into the new talk", async () => {
+    await run(["my-talk"]);
+    expect(existsSync(join(cwd.dir, "my-talk/plugins/@gouz__shiki"))).toBe(
+      true,
+    );
+    expect(existsSync(join(cwd.dir, "my-talk/plugins/@gouz__maths"))).toBe(
+      true,
+    );
+  });
+
   it("installs the template into the talk when the name is not a slug", async () => {
     await run(["Démo Talk"]);
     expect(existsSync(join(cwd.dir, "demo-talk/main.md"))).toBe(true);
@@ -122,6 +135,8 @@ describe("create command", () => {
     expect(await run(["my-talk"])).toBe(0);
     expect(existsSync(join(cwd.dir, "my-talk/main.md"))).toBe(true);
     expect(captured.log()).toContain("slidesk template install @gouz/split");
+    expect(captured.log()).toContain("slidesk plugin install @gouz/shiki");
+    expect(captured.log()).toContain("slidesk plugin install @gouz/maths");
   });
 
   it("tells the user how to start the talk", async () => {

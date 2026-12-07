@@ -62,6 +62,7 @@ In the browser:
 - **Home** / **End**: first / last slide
 - **b** or **.**: black screen (again to come back)
 - **f**: fullscreen
+- **o**: overview of every slide, click one to jump to it (**o** or **Esc** to close)
 - swipe gestures on touch screens
 
 ## What's next?

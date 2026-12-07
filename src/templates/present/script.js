@@ -200,6 +200,47 @@ window.slidesk.fullscreen = () => {
   }
 };
 
+// every slide as a thumbnail: a click goes to it, "o" or Esc closes
+window.slidesk.overview = () => {
+  const open = document.querySelector(".sd-overview");
+  if (open) {
+    open.remove();
+    return;
+  }
+  const overview = document.createElement("div");
+  overview.className = "sd-overview";
+  window.slidesk.slides.forEach((slide, i) => {
+    const item = document.createElement("button");
+    item.type = "button";
+    item.className = "sd-overview-item";
+    if (i === window.slidesk.currentSlide)
+      item.classList.add("sd-overview-current");
+    item.title = String(i);
+    // a copy of the slide, laid out at the size of the page then scaled down
+    const frame = document.createElement("div");
+    frame.className = "sd-overview-frame";
+    const copy = slide.cloneNode(true);
+    copy.classList.remove("sd-previous");
+    copy.classList.add("sd-current", "no-sd-animation");
+    copy.removeAttribute("id");
+    // images only get their src when their slide is shown
+    copy.querySelectorAll(".sd-img img[data-src]").forEach((img) => {
+      img.setAttribute("src", img.getAttribute("data-src"));
+    });
+    frame.appendChild(copy);
+    item.appendChild(frame);
+    item.addEventListener("click", () => {
+      overview.remove();
+      window.slidesk.goto(i);
+    });
+    overview.appendChild(item);
+  });
+  document.querySelector(".sd-app").appendChild(overview);
+  overview.querySelector(".sd-overview-current")?.scrollIntoView({
+    block: "center",
+  });
+};
+
 window.slidesk.saveCheckpoints = () => {
   const timerCheckpoints = {};
   window.slidesk.slides.forEach((slide, idx) => {
@@ -329,6 +370,7 @@ window.slidesk.keys = {
   b: "black",
   ".": "black",
   f: "fullscreen",
+  o: "overview",
 };
 
 document.addEventListener("keydown", (e) => {
@@ -339,7 +381,10 @@ document.addEventListener("keydown", (e) => {
     window.slidesk.deployed
   ) {
     if (window.slidesk.ignoreKey(e)) return;
-    const action = window.slidesk.keys[e.key];
+    const action =
+      e.key === "Escape" && document.querySelector(".sd-overview")
+        ? "overview"
+        : window.slidesk.keys[e.key];
     if (!action) return;
     e.preventDefault();
     // a held key does not skip slides

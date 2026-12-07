@@ -3,11 +3,11 @@ import { Clipse } from "clipse";
 import exportTalk from "../../core/export";
 import { CliError } from "../../utils/cliError";
 
-const TYPES = ["pdf", "pptx"];
+const TYPES = ["pdf", "pptx", "png"];
 
 const exportCmd = new Clipse(
   "export",
-  "export your presentation as a pdf or a pptx file",
+  "export your presentation as a pdf, a pptx or png images",
 );
 exportCmd
   .addArguments([
@@ -17,14 +17,15 @@ exportCmd
     type: {
       short: "t",
       type: "string",
-      description: `export format: ${TYPES.join(" or ")}`,
+      description: `export format: ${TYPES.join(", ")}`,
       default: "pdf",
       optional: true,
     },
     output: {
       short: "o",
       type: "string",
-      description: "output file (default: the slugified title of your talk)",
+      description:
+        "output file, or directory for png (default: the slugified title of your talk)",
       default: "",
       optional: true,
     },
