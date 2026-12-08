@@ -2,6 +2,12 @@
 
 All notable changes to SliDesk. Each release on GitHub takes its notes from the matching section below.
 
+## Unreleased
+
+### ✨ Features
+
+- `slidesk/render/browser` builds a talk in a web page, the same site as `slidesk/render` byte for byte: Markdown is read by the parser of Bun compiled to WebAssembly, components run in QuickJS. See [the render API](https://slidesk.github.io/slidesk/reference/render-api/#in-the-browser).
+
 ## 2.27.0
 
 ### ✨ Features

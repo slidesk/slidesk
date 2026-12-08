@@ -1,0 +1,10 @@
+[package]
+name = "bun_collections"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+path = "lib.rs"
+
+[dependencies]
+bun_alloc.workspace = true

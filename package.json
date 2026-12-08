@@ -32,6 +32,10 @@
       "types": "./render.d.mts",
       "default": "./bin/render.js"
     },
+    "./render/browser": {
+      "types": "./render-browser.d.mts",
+      "default": "./bin/render-browser.js"
+    },
     "./package.json": "./package.json"
   },
   "bin": {
@@ -54,13 +58,15 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.3",
+    "@jitl/quickjs-singlefile-browser-release-sync": "0.32.0",
     "@types/bun": "latest",
     "@types/html-minifier-terser": "^7.0.2",
-    "@types/qrcode": "^1.5.6"
+    "@types/qrcode": "^1.5.6",
+    "smol-toml": "^1.9.1"
   },
   "scripts": {
     "test": "bun test --coverage",
-    "make": "bun build src/index.ts src/render.ts --outdir bin --minify --target bun --external quickjs-emscripten-core --external @jitl/quickjs-wasmfile-release-sync",
+    "make": "bun build src/index.ts src/render.ts --outdir bin --minify --target bun --external quickjs-emscripten-core --external @jitl/quickjs-wasmfile-release-sync && bun scripts/browser.ts",
     "prepublishOnly": "bun run make",
     "make:exe": "bun build src/index.ts --outfile exe/slidesk --compile --minify",
     "dev": "bun src/index.ts",
@@ -71,6 +77,7 @@
     "typecheck": "tsc --noEmit",
     "smoke": "bun scripts/smoke.ts",
     "demo:gif": "bun scripts/demo-gif.ts",
+    "md-wasm": "bun scripts/md-wasm.ts",
     "test:coverage": "bun test --coverage && bun scripts/coverage-gate.ts"
   }
 }

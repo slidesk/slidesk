@@ -3,6 +3,7 @@
 !/bin
 !/SKILL.md
 !/render.d.mts
+!/render-browser.d.mts
 !/package.json
 !/README.md
 !/LICENSE

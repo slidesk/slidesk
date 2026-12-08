@@ -1,0 +1,11 @@
+[package]
+name = "bun_md_wasm"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+path = "lib.rs"
+
+[dependencies]
+bun_md.workspace = true

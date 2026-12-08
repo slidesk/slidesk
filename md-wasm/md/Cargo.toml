@@ -1,0 +1,18 @@
+# src/md of Bun 1.4.5, its ansi_renderer aside: Bun.markdown, for WebAssembly
+[package]
+name = "bun_md"
+version.workspace = true
+edition.workspace = true
+
+[lib]
+path = "lib.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+strum.workspace = true
+scopeguard.workspace = true
+bun_alloc.workspace = true
+bun_core.workspace = true
+bun_collections.workspace = true

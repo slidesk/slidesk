@@ -1,0 +1,24 @@
+[workspace]
+resolver = "3"
+members = ["md", "shims/bun_alloc", "shims/bun_core", "shims/bun_collections", "wasm"]
+
+[workspace.package]
+version = "1.4.5"
+edition = "2024"
+
+[workspace.lints]
+
+[workspace.dependencies]
+strum = { version = "0.27", features = ["derive"] }
+scopeguard = "1"
+bun_alloc = { path = "shims/bun_alloc" }
+bun_core = { path = "shims/bun_core" }
+bun_collections = { path = "shims/bun_collections" }
+bun_md = { path = "md" }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

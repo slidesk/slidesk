@@ -36,7 +36,7 @@ the talk's themes and plugins. It runs on [Bun](https://bun.sh), like SliDesk.
 `render` is meant for talks you did not write:
 
 - every path must stay in the talk: no absolute path, no `..`;
-- components (`.mjs`) are refused, they run while the talk is built;
+- components (`.mjs`) run in QuickJS: no file, network nor process, no import;
 - a `COMMON_DIR` in `slidesk.toml` is refused, it would be read from your machine;
 - the build runs in a process of its own, started in the talk with no
   environment variable: an `!include` cannot read the files of your server nor
@@ -50,3 +50,21 @@ the result in an `<iframe sandbox="allow-scripts">`, without
 application.
 
 Limit the size of what you accept and how often: `render` does not.
+
+## In the browser
+
+`slidesk/render/browser` is the same build for a web page: the same files in,
+the same site out, byte for byte. Markdown is read by the parser of Bun,
+compiled to WebAssembly, and components run in QuickJS.
+
+```ts
+// render.worker.ts
+import render from "slidesk/render/browser";
+
+onmessage = async ({ data }) => postMessage(await render(data.files, { lang: data.lang }));
+```
+
+Call it in a Web Worker: it compiles WebAssembly synchronously, which browsers
+allow only there. It has no `timeout`: stop a talk that never ends with
+`worker.terminate()`. The talk is read from the files given, nothing else: an
+`!include` reads no other file.
