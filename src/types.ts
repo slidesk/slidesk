@@ -55,6 +55,8 @@ export type SliDeskSettings = {
   WATCH?: boolean;
   WIDTH?: number;
   deployed?: boolean;
+  /** components run in QuickJS: a talk rendered for someone else */
+  sandboxed?: boolean;
   /** any other key is read in the slides as ++KEY++ */
   [key: string]: unknown;
 };

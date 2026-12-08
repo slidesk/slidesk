@@ -19,6 +19,16 @@ Components run on the source of the talk once its includes, comments, `!image()`
 
 The HTML a component returns goes through the Markdown renderer as raw HTML: put a block (`<div>`, `<figure>`…) on its own line, starting at the beginning of the line, or Markdown wraps it in a paragraph or, indented by 4 spaces, turns it into a code block.
 
+## Rendered by someone else
+
+When a talk is rendered by [`slidesk/render`](https://www.npmjs.com/package/slidesk), as on the [slidesk.link](https://slidesk.link) playground or from a repository, its components run in QuickJS, a JavaScript engine compiled to WebAssembly, and not with the rights of the machine that renders. There, a component:
+
+- imports nothing: no package, no other file, no `node:` module;
+- has no file, network nor process: no `fetch`, `process`, `require`, `Buffer`, and of `Bun`, only `Bun.randomUUIDv7()`;
+- gets 32 MB of memory, and the time of the render.
+
+A component that needs more works with `slidesk`, `slidesk save` and the other commands, which import it as before.
+
 ## Conventions
 
 SliDesk uses the `!component-name()` syntax to invoke components in slide content. Match the arguments with `\(([^)]*)\)` rather than `\((.*)\)`, which also swallows a later `)` on the same line.

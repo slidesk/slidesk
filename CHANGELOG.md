@@ -2,6 +2,12 @@
 
 All notable changes to SliDesk. Each release on GitHub takes its notes from the matching section below.
 
+## Unreleased
+
+### ✨ Features
+
+- `slidesk/render` runs the components of a talk (its `components/` and those of its themes) in QuickJS, compiled to WebAssembly: no file, network nor process, no import, and 32 MB of memory. It refused them until now. See [the component API](https://slidesk.github.io/slidesk/reference/component-api/#rendered-by-someone-else).
+
 ## 2.26.4
 
 ### 🐛 Fixes

@@ -27,9 +27,12 @@ const refusal = (files: RenderFiles) => {
       segments.some((s) => s === "" || s === "." || s === "..")
     )
       return `${name}: a path relative to the talk is expected`;
-    // a component is imported, so run, while the talk is built
-    if (/\.mjs$/i.test(name))
-      return `${name}: components cannot be rendered here`;
+    // a component runs in QuickJS; any other module would be imported
+    if (
+      /\.mjs$/i.test(name) &&
+      !/^(themes\/[^/]+\/)?components\/[^/]+$/.test(name)
+    )
+      return `${name}: only the .mjs of components/ can be rendered here`;
   }
   const toml = files["slidesk.toml"];
   if (toml !== undefined) {
@@ -67,11 +70,12 @@ const readTree = async (dir: string) => {
  * the static site `slidesk save` would write: `index.html`, `slidesk.css`…
  *
  * Meant for a server rendering talks it did not write: the paths must stay in
- * the talk, components (`.mjs`) and `COMMON_DIR` are refused, and the build
- * runs in a process of its own, started in the talk with no environment, so an
- * `!include` cannot reach the files of the server and the build is stopped
- * after `timeout`. Raw HTML and scripts of the talk are kept: show the result
- * in a sandboxed iframe or from another domain.
+ * the talk, `COMMON_DIR` and any `.mjs` but a component are refused, the
+ * components run in QuickJS (no file, network nor process, no import), and
+ * the build runs in a process of its own, started in the talk with no
+ * environment, so an `!include` cannot reach the files of the server and the
+ * build is stopped after `timeout`. Raw HTML and scripts of the talk are kept:
+ * show the result in a sandboxed iframe or from another domain.
  */
 const render = async (files: RenderFiles, options: RenderOptions = {}) => {
   const refused = refusal(files);
@@ -125,7 +129,8 @@ if (import.meta.main) {
     await save(
       ".",
       { target: out, lang: lang || undefined, theme: theme || undefined },
-      { slidesk: { deployed: true } },
+      // components in QuickJS: the talk's slidesk.toml cannot turn it off
+      { slidesk: { deployed: true, sandboxed: true } },
     );
   } catch (e) {
     console.error(e instanceof CliError ? e.message : e);

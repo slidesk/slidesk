@@ -43,9 +43,11 @@
   },
   "dependencies": {
     "@clack/prompts": "^1.8.1",
+    "@jitl/quickjs-wasmfile-release-sync": "^0.32.0",
     "clipse": "^0.2.3",
     "html-minifier-terser": "^7.2.0",
-    "qrcode": "^1.5.4"
+    "qrcode": "^1.5.4",
+    "quickjs-emscripten-core": "^0.32.0"
   },
   "peerDependencies": {
     "typescript": "^7.0.2"
@@ -58,7 +60,7 @@
   },
   "scripts": {
     "test": "bun test --coverage",
-    "make": "bun build src/index.ts src/render.ts --outdir bin --minify --target bun",
+    "make": "bun build src/index.ts src/render.ts --outdir bin --minify --target bun --external quickjs-emscripten-core --external @jitl/quickjs-wasmfile-release-sync",
     "prepublishOnly": "bun run make",
     "make:exe": "bun build src/index.ts --outfile exe/slidesk --compile --minify",
     "dev": "bun src/index.ts",

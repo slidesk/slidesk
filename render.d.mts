@@ -13,8 +13,9 @@ export type RenderOptions = {
 /**
  * Builds a talk given as its files and returns the static site `slidesk save`
  * would write (`index.html`, `slidesk.css`…), by path. Refuses paths outside
- * the talk, components (`.mjs`) and `COMMON_DIR`; the build runs in a process
- * of its own. Raw HTML and scripts are kept: show the result sandboxed.
+ * the talk, `COMMON_DIR` and any `.mjs` but those of `components/`, which run
+ * in QuickJS (no file, network nor process, no import); the build runs in a
+ * process of its own. Raw HTML and scripts are kept: show the result sandboxed.
  * Requires Bun.
  */
 declare const render: (

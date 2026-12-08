@@ -94,6 +94,36 @@ describe("getPresentation", () => {
     rmSync(dir, { recursive: true, force: true });
   });
 
+  it("runs the components in QuickJS when sandboxed", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "slidesk-sandbox-"));
+    const write = (name: string, source: string) => {
+      writeFileSync(join(dir, name), source);
+      return join(dir, name);
+    };
+    const env = { slidesk: { sandboxed: true } };
+    const ok = write(
+      "ok.mjs",
+      'export default async (d, { lang }) => d.replace("X", typeof process + lang);',
+    );
+    expect(await getPresentation("## X\n", env, [ok], {}, dir, "fr")).toContain(
+      "undefinedfr",
+    );
+    for (const [source, error] of [
+      ['import fs from "node:fs"; export default () => ""', "cannot import"],
+      ["export default () => 42", "returns the source, a string"],
+      ["export default () => new Promise(() => {})", "never settles"],
+      ["const f = () => f(); export default f", "[Ss]tack"],
+    ])
+      await expect(
+        getPresentation("## X\n", env, [write("bad.mjs", source)], {}, dir),
+      ).rejects.toThrow(new RegExp(`^bad\\.mjs: .*${error}`));
+    // a refusal leaves QuickJS working
+    expect(await getPresentation("## X\n", env, [ok], {}, dir, "en")).toContain(
+      "undefineden",
+    );
+    rmSync(dir, { recursive: true, force: true });
+  });
+
   it("runs the components from the talk directory", async () => {
     const dir = mkdtempSync(join(tmpdir(), "slidesk-cwd-"));
     const component = join(dir, "cwd.mjs");
