@@ -1,7 +1,15 @@
 // the module "bun" and the global Bun in the browser build: what slidesk
 // calls of them while it renders a talk, on the files of ./fs
 import { parse } from "smol-toml";
-import { globRegExp, read, readdirSync, statSync, tree, write } from "./fs";
+import {
+  byCodeUnit,
+  globRegExp,
+  read,
+  readdirSync,
+  statSync,
+  tree,
+  write,
+} from "./fs";
 import { html } from "./markdown";
 
 const encoder = new TextEncoder();
@@ -72,7 +80,7 @@ export class Glob {
       return;
     }
     // sorted: a directory of the disk has no order of its own
-    for (const name of Object.keys(tree(cwd)).sort())
+    for (const name of Object.keys(tree(cwd)).sort(byCodeUnit))
       if (this.re.test(name)) yield name;
   }
   async *scan(options: string | { cwd?: string } = {}) {

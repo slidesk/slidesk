@@ -21,15 +21,20 @@ pub extern "C" fn alloc(len: usize) -> *mut u8 {
     ptr
 }
 
+/// # Safety
+/// `ptr` is a buffer `alloc(len)` gave, not freed yet.
 #[unsafe(no_mangle)]
-pub extern "C" fn free(ptr: *mut u8, len: usize) {
+pub unsafe extern "C" fn free(ptr: *mut u8, len: usize) {
     // SAFETY: a buffer alloc gave, of `len` bytes
     unsafe { drop(Vec::from_raw_parts(ptr, 0, len)) }
 }
 
 /// The HTML, or null when the text cannot be rendered.
+///
+/// # Safety
+/// `len` bytes are readable at `ptr`.
 #[unsafe(no_mangle)]
-pub extern "C" fn html(ptr: *const u8, len: usize, flags: u32) -> *const u8 {
+pub unsafe extern "C" fn html(ptr: *const u8, len: usize, flags: u32) -> *const u8 {
     // SAFETY: `len` bytes the caller wrote at `ptr`
     let text = unsafe { core::slice::from_raw_parts(ptr, len) };
     // set as Bun.markdown sets them: by name, `autolinks` and `headings`

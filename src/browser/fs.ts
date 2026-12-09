@@ -2,6 +2,10 @@
 // memory, with the few calls slidesk (and clean-css) make, all synchronous
 import { posix } from "node:path";
 
+/** The order of Array#sort on strings, as a compare function: by UTF-16 code unit. */
+export const byCodeUnit = (a: string, b: string) =>
+  Number(a > b) - Number(a < b);
+
 const files = new Map<string, Uint8Array>();
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
@@ -89,7 +93,7 @@ export function readdirSync(
     const [first, ...rest] = name.slice(prefix.length).split("/");
     entries.set(first, entries.get(first) || rest.length > 0);
   }
-  const names = [...entries.keys()].sort();
+  const names = [...entries.keys()].sort(byCodeUnit);
   return options?.withFileTypes
     ? names.map((n) => new Dirent(n, dir, entries.get(n) ?? false))
     : names;
@@ -135,7 +139,9 @@ export const globRegExp = (pattern: string) =>
 
 export const globSync = (pattern: string | string[]) => {
   const res = [pattern].flat().map((p) => globRegExp(abs(p)));
-  return [...files.keys()].filter((f) => res.some((re) => re.test(f))).sort();
+  return [...files.keys()]
+    .filter((f) => res.some((re) => re.test(f)))
+    .sort(byCodeUnit);
 };
 
 export default {
