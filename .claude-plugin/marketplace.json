@@ -1,0 +1,14 @@
+{
+  "name": "slidesk",
+  "owner": {
+    "name": "SliDesk"
+  },
+  "description": "SliDesk for Claude Code: Markdown talks, written, previewed and presented.",
+  "plugins": [
+    {
+      "name": "slidesk",
+      "source": "./claude",
+      "description": "Write, preview and present SliDesk talks: the SliDesk skill, and the slidesk.link MCP server to find addons and show a talk as a link."
+    }
+  ]
+}

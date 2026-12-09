@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "slidesk-addons": { "type": "http", "url": "https://slidesk.link/mcp" }
+  }
+}

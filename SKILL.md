@@ -1,6 +1,6 @@
 ---
 name: slidesk
-description: Author, build, and present SliDesk talks — Markdown/SDF presentations served over HTTP by the Bun-based SliDesk engine. Use when creating or editing a SliDesk talk (main.md / main.sdf), writing slides, configuring slidesk.toml, building themes/templates/components/plugins, adding speaker notes, converting an existing PowerPoint/Google Slides/Slidev/reveal.js deck, or running the slidesk CLI (create, present, save, export, import, deploy, plugin, theme, template, component, link).
+description: Author, build, and present SliDesk talks — Markdown/SDF presentations served over HTTP by the Bun-based SliDesk engine. Use when creating or editing a SliDesk talk (main.md / main.sdf), writing slides, configuring slidesk.toml, building themes/templates/components/plugins, adding speaker notes, converting an existing PowerPoint/Google Slides/Slidev/reveal.js deck, showing a talk online without installing anything (slidesk.link playground and render links), or running the slidesk CLI (create, present, save, export, import, deploy, plugin, theme, template, component, link).
 ---
 
 # SliDesk
@@ -14,7 +14,7 @@ components, and plugins. Slide files use `.md` or `.sdf` (SliDesk Format) extens
 - A talk is a **directory** containing `main.sdf` or `main.md` (plus optional `slidesk.toml`).
 - `#` sets the **global talk title** and does *not* start a slide.
 - Each `##` heading **starts a new slide** → rendered as `<section class="sd-slide">`.
-- The builder parses Markdown (markdown-it) → runs components → applies templates →
+- The builder parses Markdown (Bun.markdown, Bun's built-in parser) → runs components → applies templates →
   resolves `!include()` → outputs HTML. An HTTP + WebSocket server serves it and live-reloads
   on file changes.
 
@@ -225,6 +225,34 @@ Create `XX.lang.json` files; reference values with `$$key$$`; switch with `-l <c
 ```json
 { "default": true, "translations": { "greeting": "Hello" } }
 ```
+
+## Show a talk without installing anything
+
+- **Files just written** → a link to the [playground](https://slidesk.link/playground):
+  the slides, editable, built in the browser. With the `slidesk-addons` MCP
+  server, call `preview_talk({ files })`. Without it, the link is
+  `https://slidesk.link/playground#files=` + the JSON of `{ path: text }`,
+  raw-deflated, base64url. From the talk's directory:
+
+  ```sh
+  bun -e 'const f={};for(const p of new Bun.Glob("**/*.{md,sdf,mjs,css,js,sdt,json,html,toml}").scanSync("."))f[p]=await Bun.file(p).text();console.log("https://slidesk.link/playground#files="+Buffer.from(Bun.deflateSync(JSON.stringify(f))).toString("base64url"))'
+  ```
+
+  Text files only, `main.md` required (not `main.sdf`); link pictures by URL.
+  Nothing is stored: the files travel in the `#fragment`.
+- **A talk in a public repository** →
+  `https://slidesk.link/render/<github.com|codeberg.org>/<owner>/<repo>[@ref]/<folder>`,
+  on GitLab `https://slidesk.link/render/gitlab.com/<group>/…/<repo>[@ref]/-/<folder>`;
+  `<folder>` holds `main.md`. The browser reads the repository through the
+  forge's API and builds it. Example:
+  https://slidesk.link/render/github.com/slidesk/talk-slidesk
+- **In your own code** → `import render from "slidesk/render"` (Bun) or
+  `"slidesk/render/browser"` (a web page, in a Web Worker) turns
+  `{ path: text | bytes }` into the static site of `slidesk save`.
+
+These renders are for talks written by someone else: components run in
+QuickJS (no file, network, process nor import), `COMMON_DIR` and paths outside
+the talk are refused. Plugins work; on slidesk.link the speaker view does not.
 
 ## Extras & hub
 

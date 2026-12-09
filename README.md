@@ -107,6 +107,13 @@ slidesk design https://your-company.com   # a theme with your brand
 slidesk skills                            # teach SliDesk to Claude Code
 ```
 
+Or install the SliDesk plugin for Claude Code once, for every talk: the skill, and the [slidesk.link](https://slidesk.link) MCP server, which finds addons and turns a talk into a playground link.
+
+```
+/plugin marketplace add slidesk/slidesk
+/plugin install slidesk@slidesk
+```
+
 Then ask: *"Write a 20-minute talk on our migration to Kubernetes, one file per chapter in `slides/`, with speaker notes and a French version."* Run `slidesk` to watch it appear, slide by slide, and `slidesk link host` to share it. Other assistants can read [llms.txt](https://slidesk.github.io/slidesk/llms.txt).
 
 ## Going further

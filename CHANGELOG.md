@@ -2,6 +2,13 @@
 
 All notable changes to SliDesk. Each release on GitHub takes its notes from the matching section below.
 
+## Unreleased
+
+### ✨ Features
+
+- A plugin for Claude Code: `/plugin marketplace add slidesk/slidesk`, then `/plugin install slidesk@slidesk`. It brings the SliDesk skill and the slidesk.link MCP server, which finds addons and turns a talk into a playground link.
+- The skill tells how to show a talk without installing anything: a playground link, a `/render` link to a repository, `slidesk/render` and `slidesk/render/browser`. It read Markdown with markdown-it, it is Bun.markdown.
+
 ## 2.27.1
 
 ### ✨ Features
