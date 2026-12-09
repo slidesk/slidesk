@@ -2,7 +2,7 @@
 
 > SliDesk turns Markdown into talks: one Bun binary that presents in the browser with a speaker view, lets the audience follow on their phone, translates one source into several languages (`$$key$$` + `XX.lang.json`), includes files and directories (`!include(slides)`), and exports to PDF, PPTX or PNG.
 
-A talk is a directory with a `main.md` (or `main.sdf`): `##` starts a slide, `/* … */` holds speaker notes. `slidesk create my-talk` scaffolds one, `slidesk my-talk` presents it with live reload, `slidesk export my-talk` makes a PDF. `slidesk skills` adds the SliDesk skill for Claude Code to a project.
+A talk is a directory with a `main.md` (or `main.sdf`): `##` starts a slide, `/* … */` holds speaker notes. `slidesk create my-talk` scaffolds one, `slidesk my-talk` presents it with live reload, `slidesk export my-talk` makes a PDF. For Claude Code, the SliDesk plugin (`/plugin marketplace add slidesk/slidesk`, then `/plugin install slidesk@slidesk`) brings the skill and the slidesk.link MCP server; `slidesk skills` adds the skill to one project.
 
 ## Docs
 
@@ -15,6 +15,7 @@ A talk is a directory with a `main.md` (or `main.sdf`): `##` starts a slide, `/*
 
 ## Optional
 
+- [Write a talk with Claude](https://raw.githubusercontent.com/slidesk/slidesk/main/docs/how-to/write-with-claude.md): the plugin for Claude Code, its MCP tools, preview links
 - [Import an existing deck](https://raw.githubusercontent.com/slidesk/slidesk/main/docs/how-to/import-existing-deck.md): PowerPoint, Google Slides, Slidev, reveal.js
 - [Export to PDF, PPTX or images](https://raw.githubusercontent.com/slidesk/slidesk/main/docs/how-to/export-pdf-pptx.md)
 - [Create themes](https://raw.githubusercontent.com/slidesk/slidesk/main/docs/how-to/create-themes.md), [plugins](https://raw.githubusercontent.com/slidesk/slidesk/main/docs/how-to/create-plugins.md), [components](https://raw.githubusercontent.com/slidesk/slidesk/main/docs/how-to/create-components.md)
