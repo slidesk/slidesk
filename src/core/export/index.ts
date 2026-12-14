@@ -1,5 +1,6 @@
 import path from "node:path";
 import type { SliDeskEnv, SliDeskExportOptions } from "../../types";
+import { ensureAddons } from "../../utils/addon";
 import convert from "../../utils/convert";
 import loadEnv from "../../utils/loadEnv";
 import progress from "../../utils/progress";
@@ -27,6 +28,7 @@ const exportTalk = async (talkdir: string, options: SliDeskExportOptions) => {
   // --notes adds pages to the pdf, it does not name a speaker view
   const { notes, ...talkOptions } = options;
   const env = await loadEnv(talkdir, talkOptions);
+  await ensureAddons(env.addons, talkdir);
   const slideskEnv = env.slidesk ?? {};
   const files = await convert(talkdir, talkOptions, env);
   const target =
