@@ -132,6 +132,16 @@ add_styles: -=[COMMON]=-/theme/custom.css
 !image(-=[COMMON]=-/assets/logo.png)
 ```
 
+## Addons
+
+The `[addons]` section lists the addons the talk needs, one key per kind: `plugins`, `themes`, `components`, `templates`. A name like `@gouz/steps` comes from slidesk.link, a git url (`https://…`, `git@…`, with an optional `#ref`) is cloned. `slidesk present` installs those missing from the talk, at launch and whenever the talk is reloaded, and leaves the installed ones alone: `slidesk <kind> update` updates them.
+
+```toml
+[addons]
+plugins = ["@gouz/steps", "git@github.com:someone/my-plugin.git"]
+themes = ["@someone/my-theme"]
+```
+
 ## Custom keys
 
 Any key under `[slidesk]` is accessible as an environment variable:

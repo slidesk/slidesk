@@ -5,6 +5,7 @@ import { Clipse } from "clipse";
 import SlideskServer from "../../core/Server";
 import { startTelnetServer } from "../../core/TCPServer";
 import type { SliDeskEnv, SliDeskPresentOptions } from "../../types";
+import { ensureAddons } from "../../utils/addon";
 import convert from "../../utils/convert";
 import { getAction } from "../../utils/interactCLI";
 import loadEnv from "../../utils/loadEnv";
@@ -53,6 +54,7 @@ const present = async (talk: string, options: SliDeskPresentOptions) => {
   // relative to the working directory, or absolute
   const talkdir = resolve(talk);
   const env = await loadEnv(talkdir, options);
+  await ensureAddons(env.addons, talkdir);
   await flow(talkdir, options, env, true);
 
   if (!options.hidden)
@@ -80,7 +82,13 @@ const present = async (talk: string, options: SliDeskPresentOptions) => {
               // slidesk.toml may have changed too; a file can briefly disappear
               // while an editor saves it: report and keep presenting
               loadEnv(talkdir, options)
-                .then((latest) => flow(talkdir, options, latest))
+                .then(async (latest) => {
+                  // an addon that fails to install must not block the rebuild
+                  await ensureAddons(latest.addons, talkdir).catch((e) =>
+                    error(e instanceof Error ? e.message : e),
+                  );
+                  return flow(talkdir, options, latest);
+                })
                 .catch((e) => error(e instanceof Error ? e.message : e));
             }, 100);
           }

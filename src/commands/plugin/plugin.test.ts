@@ -30,7 +30,9 @@ mock.module("../../utils/getLinkToken", () => ({
 
 // These modules destructure `console` at import time and nothing else in the
 // suite imports them, so the spies above are already in place.
-const { addonInstall, addonRemove } = await import("../../utils/addon");
+const { addonInstall, addonRemove, ensureAddons } = await import(
+  "../../utils/addon"
+);
 const pluginInstall = (...a: [string, string?, boolean?, string?]) =>
   addonInstall("plugin", ...a);
 const pluginRemove = (name: string) => addonRemove("plugin", name);
@@ -352,6 +354,25 @@ describe("addon safety", () => {
     await expect(pluginRemove("..")).rejects.toThrow(
       "Please provide the name of an installed plugin",
     );
+    expect(urls).toEqual([]);
+  });
+});
+
+describe("ensureAddons", () => {
+  it("installs the missing addons of slidesk.toml, skips the present ones", async () => {
+    installedPlugin("@bob__here");
+    const tarball = await makeTarball("timer", { "plugin.json": "{}" });
+    const urls = stubFetch(async () => new Response(tarball));
+    await ensureAddons({ plugins: ["@bob/here", "@bob/timer"] }, cwd.dir, LINK);
+    expect(urls).toEqual([`${LINK}/addons/download/plugin/bob/timer`]);
+    expect(existsSync(join(cwd.dir, "plugins/@bob__timer/plugin.json"))).toBe(
+      true,
+    );
+  });
+
+  it("ignores a missing [addons] section", async () => {
+    const urls = stubFetch(async () => new Response(""));
+    await ensureAddons(undefined, cwd.dir, LINK);
     expect(urls).toEqual([]);
   });
 });

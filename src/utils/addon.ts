@@ -331,3 +331,37 @@ export const addonCmd = (kind: AddonKind) => {
       pushCmd(kind),
     ]);
 };
+
+const KINDS: AddonKind[] = ["plugin", "theme", "component", "template"];
+
+/** Where `source` (hub `user/addon` or git url) lands once installed. */
+const installedPath = (kind: AddonKind, source: string, target: string) => {
+  const name = isGitUrl(source)
+    ? basename(source.split("#")[0]).replace(/\.git$/, "")
+    : source.replace("/", "__");
+  return kind === "component"
+    ? `${target}/components/${name}.mjs`
+    : `${target}/${kind}s/${name}`;
+};
+
+/**
+ * Installs the addons listed in the `[addons]` section of slidesk.toml that
+ * the talk lacks: `plugins = ["@gouz/steps", "git@github.com:me/x.git"]`,
+ * and likewise `themes`, `components`, `templates`.
+ */
+export const ensureAddons = async (
+  addons: unknown,
+  target: string,
+  urlLink?: string,
+) => {
+  if (!addons || typeof addons !== "object") return;
+  for (const kind of KINDS) {
+    const list = (addons as Record<string, unknown>)[`${kind}s`];
+    if (!Array.isArray(list)) continue;
+    // ponytail: a git plugin renamed by its plugin.json is not found under
+    // its repo name and is reinstalled at each launch
+    for (const source of list)
+      if (!existsSync(installedPath(kind, String(source), target)))
+        log(await addonInstall(kind, String(source), urlLink, false, target)); // NOSONAR
+  }
+};
