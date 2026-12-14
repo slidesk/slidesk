@@ -2,6 +2,13 @@
 
 All notable changes to SliDesk. Each release on GitHub takes its notes from the matching section below.
 
+## 2.28.0
+
+### ✨ Features
+
+- `slidesk.toml` lists the addons of a talk in an `[addons]` section, one key per kind: `plugins`, `themes`, `components`, `templates`, from slidesk.link (`@gouz/steps`) or git (`git@github.com:someone/my-plugin.git`). `slidesk present` installs the missing ones at launch and when the talk is reloaded, and leaves the installed ones alone. See [the configuration](https://slidesk.github.io/slidesk/reference/configuration/#addons).
+- The Claude Code plugin has an icon.
+
 ## 2.27.2
 
 ### ✨ Features
