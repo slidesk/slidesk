@@ -2,6 +2,17 @@
 
 All notable changes to SliDesk. Each release on GitHub takes its notes from the matching section below.
 
+## 2.29.0
+
+### ✨ Features
+
+- `slidesk install` installs the addons listed in the `[addons]` section of `slidesk.toml` that the talk lacks, ahead of time: after a clone, in a CI job. `slidesk install my-talk -c tnt.slidesk.toml` for another talk or configuration file. See [the command](https://slidesk.github.io/slidesk/reference/commands/install/).
+- `slidesk export` installs the missing addons too before exporting, and does not export when one cannot be installed.
+
+### 🐛 Fixes
+
+- An addon of `[addons]` that cannot be installed no longer stops the others: each failure is reported, the other addons are installed, then the command fails.
+
 ## 2.28.0
 
 ### ✨ Features
