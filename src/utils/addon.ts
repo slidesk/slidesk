@@ -9,7 +9,7 @@ import { hubFetch, withTarball } from "./hub";
 import slugify from "./slugify";
 import { untar } from "./untar";
 
-const { log } = console;
+const { log, error } = console;
 
 export type AddonKind = "plugin" | "template" | "component" | "theme";
 type LinkOpts = { "slidesk-link-url"?: string };
@@ -347,21 +347,34 @@ const installedPath = (kind: AddonKind, source: string, target: string) => {
 /**
  * Installs the addons listed in the `[addons]` section of slidesk.toml that
  * the talk lacks: `plugins = ["@gouz/steps", "git@github.com:me/x.git"]`,
- * and likewise `themes`, `components`, `templates`.
+ * and likewise `themes`, `components`, `templates`. An addon that fails is
+ * reported and the others installed anyway, then it throws; returns how many
+ * were installed.
  */
 export const ensureAddons = async (
   addons: unknown,
   target: string,
   urlLink?: string,
 ) => {
-  if (!addons || typeof addons !== "object") return;
+  if (!addons || typeof addons !== "object") return 0;
+  let installed = 0;
+  let failed = 0;
   for (const kind of KINDS) {
     const list = (addons as Record<string, unknown>)[`${kind}s`];
     if (!Array.isArray(list)) continue;
     // ponytail: a git plugin renamed by its plugin.json is not found under
     // its repo name and is reinstalled at each launch
-    for (const source of list)
-      if (!existsSync(installedPath(kind, String(source), target)))
+    for (const source of list) {
+      if (existsSync(installedPath(kind, String(source), target))) continue;
+      try {
         log(await addonInstall(kind, String(source), urlLink, false, target)); // NOSONAR
+        installed += 1;
+      } catch (e) {
+        failed += 1;
+        error(e instanceof Error ? e.message : e);
+      }
+    }
   }
+  if (failed) throw new CliError(`${failed} addon(s) could not be installed`);
+  return installed;
 };

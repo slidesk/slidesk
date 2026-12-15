@@ -30,6 +30,16 @@ Installing an addon that is already there replaces it, files of the previous ver
 
 An archive from the hub is refused when it holds a symbolic or hard link, an absolute path, a path that leads outside of it (`..`), or more than 500 MB once unpacked: nothing is installed and the command fails.
 
+## Install the addons of a talk
+
+List the addons a talk needs in the `[addons]` section of [`slidesk.toml`](../reference/configuration.md#addons), then install the missing ones at once, after cloning the talk for instance:
+
+```sh
+slidesk install
+```
+
+`present` and `export` install them too before starting.
+
 ## Install from a git repository
 
 An addon that is not on the hub installs from its git repository:

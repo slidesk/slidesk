@@ -1,6 +1,22 @@
-import { afterEach, beforeEach, describe, expect, it, mock } from "bun:test";
-import { existsSync, mkdirSync, readdirSync, rmSync } from "node:fs";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  mock,
+  spyOn,
+} from "bun:test";
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { join } from "node:path";
+import { makeTarball, recordingFetch } from "../../__testing__/addons";
 import {
   browserModuleMock,
   browserStub,
@@ -131,5 +147,59 @@ describe("exportTalk", () => {
     ).rejects.toThrow("no slide found");
     await Bun.sleep(10);
     expect(isClosed()).toBe(true);
+  });
+});
+
+describe("exportTalk with [addons] in slidesk.toml", () => {
+  let fetchSpy: ReturnType<typeof spyOn> | undefined;
+  // a copy of the fixture: the addons are installed into the talk
+  const talkWithAddons = () => {
+    const talk = join(scratch, "talk");
+    cpSync(fixture, talk, { recursive: true });
+    writeFileSync(
+      join(talk, "slidesk.toml"),
+      '[addons]\nplugins = ["@bob/timer"]\n',
+    );
+    return talk;
+  };
+  const stubFetch = (
+    responder: (url: string) => Response | Promise<Response>,
+  ) => {
+    const { urls, impl } = recordingFetch(responder);
+    fetchSpy = spyOn(globalThis, "fetch").mockImplementation(impl as never);
+    return urls;
+  };
+
+  afterEach(() => {
+    fetchSpy?.mockRestore();
+    fetchSpy = undefined;
+  });
+
+  it("installs the missing addons before exporting", async () => {
+    const talk = talkWithAddons();
+    const tarball = await makeTarball("timer", { "plugin.json": "{}" });
+    const urls = stubFetch(async () => new Response(tarball));
+    const output = join(scratch, "deck.pdf");
+    await exportTalk(talk, { output });
+    expect(urls).toEqual([
+      "https://slidesk.link/addons/download/plugin/bob/timer",
+    ]);
+    expect(existsSync(join(talk, "plugins/@bob__timer/plugin.json"))).toBe(
+      true,
+    );
+    expect(existsSync(output)).toBe(true);
+  });
+
+  it("does not export when an addon cannot be installed", async () => {
+    const talk = talkWithAddons();
+    stubFetch(async () => new Response("", { status: 404 }));
+    const output = join(scratch, "deck.pdf");
+    expect(exportTalk(talk, { output })).rejects.toThrow(
+      "1 addon(s) could not be installed",
+    );
+    await Bun.sleep(10);
+    expect(captured.error()).toContain("plugin @bob/timer not found");
+    expect(browserStub.launched).toEqual([]);
+    expect(existsSync(output)).toBe(false);
   });
 });

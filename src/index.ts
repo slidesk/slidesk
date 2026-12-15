@@ -7,6 +7,7 @@ import deployCmd from "./commands/deploy";
 import designCmd from "./commands/design";
 import exportCmd from "./commands/export";
 import importCmd from "./commands/import";
+import installCmd from "./commands/install";
 import linkCmd from "./commands/link";
 import pluginCmd from "./commands/plugin";
 import presentCmd from "./commands/present";
@@ -44,6 +45,7 @@ slidesk
     themeCmd,
     designCmd,
     updateCmd,
+    installCmd,
     deployCmd,
     saveCmd,
     exportCmd,
