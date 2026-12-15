@@ -65,6 +65,7 @@ nav = [
             "reference/commands/design.md",
             "reference/commands/export.md",
             "reference/commands/import.md",
+            "reference/commands/install.md",
             "reference/commands/link.md",
             "reference/commands/plugin.md",
             "reference/commands/present.md",

@@ -12,6 +12,7 @@ Subcommands:
   theme       theme management
   design      create a theme from a website
   update      update the addons installed from slidesk.link
+  install     install the addons listed in slidesk.toml
   deploy      create CI/CD deploy files
   save        export presentation as HTML + assets
   export      export presentation as a pdf or a pptx file
