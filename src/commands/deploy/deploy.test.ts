@@ -63,13 +63,17 @@ describe("deploy command", () => {
     // one export per language, and the addons installed from git
     expect(pipeline).toContain('slidesk save -l "$lang"');
     expect(pipeline).toContain("ADDONS_TOKEN");
+    // the addons of slidesk.toml, and a PDF per language
+    expect(pipeline).toContain("slidesk install");
+    expect(pipeline).toContain('slidesk export -l "$lang"');
   });
 
   it("builds with the chosen theme, which must exist", async () => {
     mkdirSync(join(cwd.dir, "themes/dark"), { recursive: true });
     expect(await run(["--target", "gitlab", "--theme", "dark"])).toBe(0);
     const pipeline = await Bun.file(join(cwd.dir, ".gitlab-ci.yml")).text();
-    expect(pipeline).toContain("slidesk save -T dark -t /tmp/site");
+    expect(pipeline).toContain('slidesk save -T dark -t "$site"');
+    expect(pipeline).toContain('slidesk export -T dark -o "$site/talk.pdf"');
     expect(pipeline).toContain('slidesk save -T dark -l "$lang"');
     expect(await run(["--target", "github", "--theme", "light"])).toBe(1);
     expect(existsSync(join(cwd.dir, ".github/workflows/slidesk.yml"))).toBe(
