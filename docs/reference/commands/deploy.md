@@ -16,6 +16,6 @@ slidesk deploy -t link mytalk
   -T, --theme <name>        build with only this theme, when the talk has several
 ```
 
-With `--theme`, the generated GitHub or GitLab file builds the talk with `slidesk save -T <name>`, see [`--theme`](../options/theme.md). The theme must exist in `themes/`.
+With `--theme`, the generated GitHub or GitLab file builds the talk with `slidesk save -T <name>` (and, on GitHub, exports its PDF with `slidesk export -T <name>`), see [`--theme`](../options/theme.md). The theme must exist in `themes/`.
 
 An existing `.github/workflows/slidesk.yml`, `.gitlab-ci.yml` or `link.yml` is kept unless you pass `--force`.
