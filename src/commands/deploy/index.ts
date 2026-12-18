@@ -57,10 +57,9 @@ deployCmd
       if (!/^[\w.-]+$/.test(options.theme))
         throw new CliError(`${options.theme} is not a valid theme name`);
       themeNames(talkdir, options.theme);
-      content = content.replaceAll(
-        "slidesk save ",
-        `slidesk save -T ${options.theme} `,
-      );
+      content = content
+        .replaceAll("slidesk save ", `slidesk save -T ${options.theme} `)
+        .replaceAll("slidesk export ", `slidesk export -T ${options.theme} `);
     }
     // a .gitlab-ci.yml often drives the whole repository
     if (existsSync(`${talkdir}/${path}`) && !options.force)

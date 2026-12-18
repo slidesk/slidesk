@@ -8,22 +8,28 @@ pages:
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
   script:
     - bun install --global slidesk
-    # The addons installed from git and not committed with the talk are
-    # installed here. For a private repository, put a token that can read it
-    # in the ADDONS_TOKEN CI/CD variable of this project (masked).
-    # - apt-get update -qq && apt-get install -qq -y git
+    # The addons of slidesk.toml are not committed with the talk: the missing
+    # ones are installed here, git is for those installed from a repository.
+    # For a private repository, put a token that can read it in the
+    # ADDONS_TOKEN CI/CD variable of this project (masked), and uncomment:
     # - git config --global url."https://oauth2:${ADDONS_TOKEN}@gitlab.com/".insteadOf "https://gitlab.com/"
-    # - slidesk theme install https://gitlab.com/someone/my-theme.git#v1.2.0
+    - apt-get update -qq && apt-get install -qq -y git
+    - slidesk install
+    # a browser for the PDF
+    - bunx playwright install --with-deps chromium-headless-shell
     - |
-      slidesk save -t /tmp/site
-      # a talk in several languages: one export per language, in its sub-folder
+      site=/tmp/site
+      slidesk save -t "$site"
+      slidesk export -o "$site/talk.pdf"
+      # a talk in several languages: one site and one PDF per language, in its sub-folder
       for file in *.lang.json; do
         [ -e "$file" ] || continue
         lang="${file%.lang.json}"
         slidesk save -l "$lang" -t "/tmp/lang-$lang"
-        mv "/tmp/lang-$lang" "/tmp/site/$lang"
+        mv "/tmp/lang-$lang" "$site/$lang"
+        slidesk export -l "$lang" -o "$site/$lang/talk.pdf"
       done
-      mv /tmp/site public
+      mv "$site" public
   artifacts:
     paths:
       - public

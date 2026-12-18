@@ -99,6 +99,8 @@ slidesk my-talk          # present it, edits reload live
 
 Then follow the [tutorial](https://slidesk.github.io/slidesk/tutorials/).
 
+Or start from the [talk template](https://github.com/slidesk/talk-template): **Use this template**, push, and GitHub Actions publishes your slides on GitHub Pages, with a PDF per language.
+
 ### From an idea to a talk with your AI assistant
 
 ```sh
