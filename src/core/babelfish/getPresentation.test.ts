@@ -184,4 +184,23 @@ describe("getPresentation", () => {
     expect(html).toContain("/*");
     expect(html).not.toContain("sd-notes");
   });
+
+  it("leaves the working directory as it was when two builds overlap", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "slidesk-overlap-"));
+    const fast = join(dir, "fast.mjs");
+    const slow = join(dir, "slow.mjs");
+    writeFileSync(fast, "export default (d) => d;");
+    writeFileSync(
+      slow,
+      "export default async (d) => { await Bun.sleep(20); return d; };",
+    );
+    const before = process.cwd();
+    // the first one ends first: the second one restores last
+    await Promise.all([
+      getPresentation("## A\n", {}, [fast], {}, dir),
+      getPresentation("## B\n", {}, [slow], {}, dir),
+    ]);
+    expect(process.cwd()).toBe(before);
+    rmSync(dir, { recursive: true, force: true });
+  });
 });
