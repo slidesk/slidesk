@@ -1,6 +1,6 @@
-import { afterAll, beforeEach, describe, expect, it } from "bun:test";
+import { afterAll, beforeEach, describe, expect, it, spyOn } from "bun:test";
 import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, normalize } from "node:path";
 
 import save from "./save";
 
@@ -192,5 +192,19 @@ describe("save", () => {
     const target = join(scratch, "env");
     await save(fixture, { target }, { slidesk: { TITLE: "Overridden" } });
     expect(existsSync(join(target, "index.html"))).toBe(true);
+  });
+
+  it("writes each file of the export once", async () => {
+    // the talk has a favicon.svg, which is also generated: Windows refuses
+    // two writes to the same file at once (EBUSY)
+    const write = spyOn(Bun, "write");
+    try {
+      await save(fixture, { target: join(scratch, "out") });
+      const paths = write.mock.calls.map(([dest]) => normalize(String(dest)));
+      expect(paths.length).toBeGreaterThan(0);
+      expect(paths.filter((p, i) => paths.indexOf(p) !== i)).toEqual([]);
+    } finally {
+      write.mockRestore();
+    }
   });
 });
