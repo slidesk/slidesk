@@ -8,6 +8,23 @@ import treatSlide from "./treatSlide";
 
 let importCount = 0;
 
+// the working directory is the process's: two builds that overlap would each
+// restore the other's, and leave it in a talk. They take turns.
+let turn: Promise<unknown> = Promise.resolve();
+const inDir = <T>(dir: string, run: () => Promise<T>) => {
+  const mine = turn.then(async () => {
+    const cwd = process.cwd();
+    process.chdir(dir);
+    try {
+      return await run();
+    } finally {
+      process.chdir(cwd);
+    }
+  });
+  turn = mine.catch(() => undefined);
+  return mine;
+};
+
 const getPresentation = async (
   sdf: string,
   env: SliDeskEnv,
@@ -38,18 +55,16 @@ const getPresentation = async (
   } else {
     // custom components run from the talk, so their process.cwd() paths hold
     // when slidesk is launched from another directory
-    const cwd = process.cwd();
-    process.chdir(dir);
-    try {
+    fusion = await inDir(dir, async () => {
+      let out = fusion;
       for (const c of components) {
         // a fresh query defeats the module cache, so an edited component is picked up while watching
         // sequential on purpose: each component transforms the previous output
         const { default: comp } = await import(`${c}?v=${++importCount}`); // NOSONAR
-        fusion = await comp(fusion, { lang }); // NOSONAR
+        out = await comp(out, { lang }); // NOSONAR
       }
-    } finally {
-      process.chdir(cwd);
-    }
+      return out;
+    });
   }
   // slice & treatment
   const slides: string[] = [];

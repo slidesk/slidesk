@@ -142,10 +142,9 @@ describe("exportTalk", () => {
 
   it("closes the page even when the export fails", async () => {
     usePage(0); // prepare rejects when no slide is found
-    expect(
+    await expect(
       exportTalk(fixture, { output: join(scratch, "deck.pdf") }),
     ).rejects.toThrow("no slide found");
-    await Bun.sleep(10);
     expect(isClosed()).toBe(true);
   });
 });
@@ -194,10 +193,9 @@ describe("exportTalk with [addons] in slidesk.toml", () => {
     const talk = talkWithAddons();
     stubFetch(async () => new Response("", { status: 404 }));
     const output = join(scratch, "deck.pdf");
-    expect(exportTalk(talk, { output })).rejects.toThrow(
+    await expect(exportTalk(talk, { output })).rejects.toThrow(
       "1 addon(s) could not be installed",
     );
-    await Bun.sleep(10);
     expect(captured.error()).toContain("plugin @bob/timer not found");
     expect(browserStub.launched).toEqual([]);
     expect(existsSync(output)).toBe(false);

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "bun:test";
+import { join } from "node:path";
 import type { Server } from "bun";
 import type {
   SliDeskFile,
@@ -150,7 +151,8 @@ describe("fetch", () => {
       fakeServer(false),
       files,
       [],
-      ".",
+      // the repository, not the working directory: other tests change it
+      join(import.meta.dir, "../../.."),
       {},
     );
     expect(res?.status).toBe(200);
