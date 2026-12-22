@@ -14,7 +14,7 @@ describe("loadEnv function", () => {
 
   it("reports a --conf file that does not exist", async () => {
     const tempDir = `${mkdtempSync(join(tmpdir(), "slidesk-test-"))}/`;
-    expect(loadEnv(tempDir, { conf: "typo.toml" })).rejects.toThrow(
+    await expect(loadEnv(tempDir, { conf: "typo.toml" })).rejects.toThrow(
       "typo.toml not found",
     );
     rmSync(tempDir, { recursive: true });
@@ -30,7 +30,7 @@ describe("loadEnv function", () => {
   it("names the file and the error of an invalid configuration", async () => {
     const tempDir = `${mkdtempSync(join(tmpdir(), "slidesk-test-"))}/`;
     writeFileSync(`${tempDir}slidesk.toml`, "[slidesk]\n[slidesk]\n");
-    expect(loadEnv(tempDir, {})).rejects.toThrow(
+    await expect(loadEnv(tempDir, {})).rejects.toThrow(
       "slidesk.toml: Cannot redefine table 'slidesk'",
     );
     rmSync(tempDir, { recursive: true });
