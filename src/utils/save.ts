@@ -46,8 +46,12 @@ const save = async (
     slidesk: { ...loaded.slidesk, ...additionalEnv.slidesk },
   };
   const files = await convert(dir, options, env);
-  const promises: Promise<number>[] = [];
   const target = path.resolve(options.target ?? "public");
+  // one write per file: the generated files replace the talk's own of the
+  // same name (favicon.svg), and Windows refuses two writes at once (EBUSY)
+  const writes = new Map<string, Blob | string | Uint8Array>();
+  const put = (dest: string, data: Blob | string | Uint8Array) =>
+    writes.set(path.join(target, dest), data);
   const fromTarget = path.relative(target, path.resolve(dir));
   // the target is wiped: it must be neither the talk nor one of its parents
   const outside =
@@ -74,23 +78,20 @@ const save = async (
     const [top, theme] = path.relative(dir, file).split(path.sep);
     if (top === "themes" && options.theme && theme !== options.theme) return;
     const nfile = file.replace(dir, "");
-    promises.push(Bun.write(`${target}/${nfile}`, Bun.file(file)));
+    put(nfile, Bun.file(file));
   });
   // the shared files are served at -=[COMMON]=-/ and its plugins at plugins/
   const common = commonDir(dir, env);
   if (common && existsSync(common))
     for (const file of readAllFiles(common, env)) {
       const shared = path.relative(common, file);
-      promises.push(
-        Bun.write(`${target}/-=[COMMON]=-/${shared}`, Bun.file(file)),
-      );
-      if (shared.startsWith(`plugins${path.sep}`))
-        promises.push(Bun.write(`${target}/${shared}`, Bun.file(file)));
+      put(`-=[COMMON]=-/${shared}`, Bun.file(file));
+      if (shared.startsWith(`plugins${path.sep}`)) put(shared, Bun.file(file));
     }
   Object.entries(files).forEach(([key, value], _) => {
-    promises.push(Bun.write(`${target}/${key}`, value.content ?? ""));
+    put(key, value.content ?? "");
   });
-  await Promise.all(promises);
+  await Promise.all([...writes].map(([dest, data]) => Bun.write(dest, data)));
 };
 
 export default save;
