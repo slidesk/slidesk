@@ -1,4 +1,4 @@
-import { watch } from "node:fs";
+import { existsSync, watch } from "node:fs";
 import { networkInterfaces } from "node:os";
 import { resolve } from "node:path";
 import { Clipse } from "clipse";
@@ -104,6 +104,9 @@ const present = async (talk: string, options: SliDeskPresentOptions) => {
     .catch((e) => error(e instanceof Error ? e.message : e));
 };
 
+const isTalk = (dir: string) =>
+  ["main.sdf", "main.md"].some((file) => existsSync(resolve(dir, file)));
+
 const presentCmd = new Clipse("present", "serve your presentation");
 presentCmd
   .addOptions({
@@ -164,6 +167,11 @@ presentCmd
       description: "directory of your talk",
     },
   ])
-  .action(async (args, opts) => await present(args.talk ?? "", opts));
+  .action(async (args, opts) => {
+    // `-n my-talk`: the optional name of the speaker view took the talk
+    if (!args.talk && opts.notes && isTalk(opts.notes))
+      await present(opts.notes, { ...opts, notes: "notes.html" });
+    else await present(args.talk ?? "", opts);
+  });
 
 export default presentCmd;
