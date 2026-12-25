@@ -18,7 +18,7 @@ Content of the first slide.
 Content of the second slide.
 ```
 
-The first `#` heading does **not** start a new slide — it is the global talk title.
+The first `#` heading is the global talk title. It does not split slides, but whatever comes before the first `##`, title included, is the first slide.
 
 ## Text formatting
 

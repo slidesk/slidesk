@@ -12,7 +12,7 @@ components, and plugins. Slide files use `.md` or `.sdf` (SliDesk Format) extens
 ## Core model
 
 - A talk is a **directory** containing `main.sdf` or `main.md` (plus optional `slidesk.toml`).
-- `#` sets the **global talk title** and does *not* start a slide.
+- `#` sets the **global talk title**. It does not split slides, but whatever comes before the first `##`, title included, is the first slide.
 - Each `##` heading **starts a new slide** → rendered as `<section class="sd-slide">`.
 - The builder parses Markdown (Bun.markdown, Bun's built-in parser) → runs components → applies templates →
   resolves `!include()` → outputs HTML. An HTTP + WebSocket server serves it and live-reloads
