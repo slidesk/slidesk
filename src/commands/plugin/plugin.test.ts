@@ -13,6 +13,7 @@ import {
   ExitError,
   makeTarball,
   recordingFetch,
+  setTerminal,
   useTempCwd,
 } from "../../__testing__/addons";
 import { captured } from "../../__testing__/console";
@@ -65,6 +66,7 @@ const installedPlugin = (name: string) => {
 };
 
 beforeEach(() => {
+  setTerminal(false);
   captured.clear();
   selection = [];
   exitSpy.mockClear();
@@ -223,6 +225,7 @@ describe("plugin command", () => {
   });
 
   it("installs the plugins picked in the search results", async () => {
+    setTerminal(true);
     const tarball = await makeTarball("timer", { "plugin.json": "{}" });
     selection = ["bob__timer"];
     const urls = stubFetch(async (url) =>
@@ -233,6 +236,16 @@ describe("plugin command", () => {
     expect(await run(["search", "tim", "--slidesk-link-url", LINK])).toBe(0);
     expect(urls[0]).toBe(`${LINK}/addons/search/plugin/tim`);
     expect(urls[1]).toBe(`${LINK}/addons/download/plugin/bob/timer`);
+  });
+
+  it("lists the search results without a terminal", async () => {
+    selection = ["bob__timer"];
+    const urls = stubFetch(async () =>
+      Response.json(["@bob/timer", "@eve/time"]),
+    );
+    expect(await run(["search", "tim", "--slidesk-link-url", LINK])).toBe(0);
+    expect(captured.log()).toContain("@bob/timer\n@eve/time");
+    expect(urls).toHaveLength(1);
   });
 
   it("encodes the search term", async () => {

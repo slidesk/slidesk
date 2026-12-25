@@ -231,6 +231,11 @@ const searchCmd = (kind: AddonKind) =>
       if (response.status !== 200)
         throw new CliError(`No ${kind} with this name is found`);
       const list: string[] = await response.json();
+      // without a terminal nobody can answer, and the prompt never ends
+      if (!process.stdin.isTTY || !process.stdout.isTTY) {
+        log(list.join("\n"));
+        return;
+      }
       const selection = await multiselect({
         message: `Select which ${kind}s you want to install`,
         options: list.map((l) => ({ value: l, label: l })),

@@ -2,6 +2,12 @@
 
 All notable changes to SliDesk. Each release on GitHub takes its notes from the matching section below.
 
+## Unreleased
+
+### 🐛 Fixes
+
+- `slidesk plugin search`, like `theme`, `template` and `component search`, prints the addons it found, one per line, when it runs without a terminal (a script, a CI job, an AI assistant). It showed its selection prompt there, which nobody could answer, and ran forever at full CPU.
+
 ## 2.30.0
 
 ### ✨ Features
