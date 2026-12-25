@@ -23,7 +23,7 @@ Anyone on the same network (the venue's Wi-Fi, or your phone's hotspot) who open
 When the audience is not on your network, or watches remotely, host the talk on [slidesk.link](use-hub-slidesk-link.md) for 72 hours:
 
 ```sh
-slidesk link host -n notes.html
+slidesk link host
 ```
 
 Share the **Share with your audience** URL: it follows your slides from anywhere. Present from the **Present from** URL, and keep it and the **Speaker view** URL to yourself: they drive the talk.

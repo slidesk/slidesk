@@ -83,6 +83,24 @@ describe("present command", () => {
     expect(await res.text()).toContain("Welcome");
   });
 
+  for (const [argv, notes] of [
+    [["-n", "my-talk"], "notes.html"],
+    [["-gn", "my-talk"], "notes.html"],
+    [["my-talk", "-n"], "notes.html"],
+    [["-n", "secret.html", "my-talk"], "secret.html"],
+  ] as const)
+    it(`serves the talk and its speaker view with ${argv.join(" ")}`, async () => {
+      const port = freePort();
+      const [, ...conf] = talkOn(port, "WATCH = false");
+      await presentCmd.ready([...conf, ...argv]);
+      const res = await waitForServer(port);
+      expect(await res.text()).toContain("Welcome");
+      expect((await fetch(`http://127.0.0.1:${port}/${notes}`)).status).toBe(
+        200,
+      );
+      expect(captured.log()).toContain(`:${port}/${notes}`);
+    });
+
   it("prints the keyboard help", async () => {
     const port = freePort();
     await presentCmd.ready(talkOn(port, "WATCH = false"));

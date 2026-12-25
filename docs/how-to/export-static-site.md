@@ -15,9 +15,9 @@ public/
 ├── index.html         # the full presentation
 ├── slidesk.css        # presentation styles
 ├── slidesk.js         # presentation scripts
-├── notes.html         # speaker notes view (if -n was used)
-├── notes.js
-├── notes.css
+├── notes.html         # speaker view, with your notes
+├── slidesk-notes.js
+├── slidesk-notes.css
 ├── manifest.json      # PWA manifest
 ├── favicon.svg        # favicon
 └── <assets>           # copied from your talk directory
@@ -29,8 +29,6 @@ public/
 npx serve public
 ```
 
-## Include speaker notes
+## Speaker notes
 
-```sh
-slidesk save -t public -n my-talk
-```
+The export always holds the speaker view, `notes.html`, and your notes are in the source of `index.html` too: anyone who opens the published site can read them. Keep anything confidential out of the notes of a talk you publish.

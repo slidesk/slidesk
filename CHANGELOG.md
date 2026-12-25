@@ -2,6 +2,12 @@
 
 All notable changes to SliDesk. Each release on GitHub takes its notes from the matching section below.
 
+## Unreleased
+
+### 🐛 Fixes
+
+- `slidesk -n my-talk` and `slidesk -tn my-talk` open the talk with its speaker view: `my-talk` was read as the name of the speaker view, and the talk was not found.
+
 ## 2.29.0
 
 ### ✨ Features

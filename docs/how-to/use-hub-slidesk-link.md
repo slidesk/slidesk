@@ -18,7 +18,7 @@ reports it is done.
 Send your presentation to slidesk.link for 72 hours (max 100 MB):
 
 ```sh
-slidesk link host -n mynotes.html
+slidesk link host
 ```
 
 The command prints three URLs:
