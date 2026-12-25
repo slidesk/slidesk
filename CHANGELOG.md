@@ -2,11 +2,21 @@
 
 All notable changes to SliDesk. Each release on GitHub takes its notes from the matching section below.
 
-## Unreleased
+## 2.30.0
+
+### ✨ Features
+
+- The GitHub and GitLab files of `slidesk deploy` install the addons listed in `slidesk.toml` and publish the PDF of the talk next to the site, `talk.pdf`, one per language. Run `slidesk deploy -t github --force` to update a talk already deployed: it overwrites the file, with your changes to it. See [Deploy to GitHub Pages](https://slidesk.github.io/slidesk/how-to/deploy-github-pages/).
 
 ### 🐛 Fixes
 
 - `slidesk -n my-talk` and `slidesk -tn my-talk` open the talk with its speaker view: `my-talk` was read as the name of the speaker view, and the talk was not found.
+- `slidesk save` no longer fails now and then on Windows (`EBUSY`) for a talk with its own `favicon.svg`: the file was written twice at the same time.
+- Two builds of a talk with components that overlap no longer leave SliDesk in the directory of the talk.
+
+### 📝 Documentation
+
+- `slidesk save` and `slidesk link host` are no longer documented with `-n`, which they refuse: they always write the speaker view. The [static site](https://slidesk.github.io/slidesk/how-to/export-static-site/) page says that your notes are published with it.
 
 ## 2.29.0
 
