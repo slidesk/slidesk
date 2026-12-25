@@ -15,6 +15,8 @@ slidesk template search split
 slidesk theme search dark
 ```
 
+Pick the addons to install in the list. Without a terminal, in a script or a CI job, the command prints the names it found, one per line, and installs nothing.
+
 ## Install
 
 ```sh
