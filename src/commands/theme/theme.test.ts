@@ -13,6 +13,7 @@ import {
   ExitError,
   makeTarball,
   recordingFetch,
+  setTerminal,
   useTempCwd,
 } from "../../__testing__/addons";
 import { captured } from "../../__testing__/console";
@@ -63,6 +64,7 @@ const installedTheme = (name: string) => {
 };
 
 beforeEach(() => {
+  setTerminal(false);
   captured.clear();
   selection = [];
   exitSpy.mockClear();
@@ -175,6 +177,7 @@ describe("theme command", () => {
   });
 
   it("installs the themes picked in the search results", async () => {
+    setTerminal(true);
     const tarball = await makeTarball("dark", { "theme.json": "{}" });
     selection = ["bob__dark"];
     const urls = stubFetch(async (url) =>

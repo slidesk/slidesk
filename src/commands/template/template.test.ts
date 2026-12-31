@@ -13,6 +13,7 @@ import {
   ExitError,
   makeTarball,
   recordingFetch,
+  setTerminal,
   useTempCwd,
 } from "../../__testing__/addons";
 import { captured } from "../../__testing__/console";
@@ -63,6 +64,7 @@ const installedTemplate = (name: string) => {
 };
 
 beforeEach(() => {
+  setTerminal(false);
   captured.clear();
   selection = [];
   exitSpy.mockClear();
@@ -193,6 +195,7 @@ describe("template command", () => {
   });
 
   it("installs the templates picked in the search results", async () => {
+    setTerminal(true);
     const tarball = await makeTarball("cover", { "cover.sdt": "x" });
     selection = ["bob__cover"];
     const urls = stubFetch(async (url) =>

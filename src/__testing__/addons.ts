@@ -51,3 +51,9 @@ export const recordingFetch = (
   };
   return { urls, impl };
 };
+
+/** Whether the commands see a terminal: a CI has none, a developer has one. */
+export const setTerminal = (isTTY: boolean) => {
+  process.stdin.isTTY = isTTY;
+  process.stdout.isTTY = isTTY;
+};

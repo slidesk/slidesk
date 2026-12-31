@@ -19,6 +19,7 @@ import {
   ExitError,
   makeTarball,
   recordingFetch,
+  setTerminal,
   useTempCwd,
 } from "../../__testing__/addons";
 import { captured } from "../../__testing__/console";
@@ -67,6 +68,7 @@ const run = async (argv: string[]) => {
 };
 
 beforeEach(() => {
+  setTerminal(false);
   captured.clear();
   selection = [];
   exitSpy.mockClear();
@@ -238,6 +240,7 @@ describe("component command", () => {
   });
 
   it("installs the components picked in the search results", async () => {
+    setTerminal(true);
     const tarball = await makeTarball("hello", { "hello.mjs": "x" });
     selection = ["bob__hello"];
     const urls = stubFetch(async (url) =>
